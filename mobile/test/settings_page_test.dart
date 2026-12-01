@@ -12,6 +12,7 @@ import 'package:sakeenah_mobile/data/repositories/adhan_settings_repository.dart
 import 'package:sakeenah_mobile/data/worship/adhan_scheduler.dart';
 import 'package:sakeenah_mobile/data/worship/prayer_times_service.dart';
 import 'package:sakeenah_mobile/features/settings/settings_page.dart';
+import 'package:sakeenah_mobile/generated/app_version.g.dart';
 import 'package:sakeenah_mobile/l10n/app_localizations.dart';
 import 'package:sakeenah_mobile/theme/sakeenah_theme.dart';
 
@@ -346,7 +347,7 @@ void main() {
     );
     await tester.pump(const Duration(milliseconds: 400));
 
-    expect(find.text('الإصدار 0.6.1'), findsOneWidget);
+    expect(find.text('الإصدار $appVersion'), findsOneWidget);
   });
 }
 
