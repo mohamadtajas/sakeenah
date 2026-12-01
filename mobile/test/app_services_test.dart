@@ -100,8 +100,8 @@ void main() {
     await expectLater(db.customSelect('SELECT 1').get(), throwsA(anything));
   });
 
-  test('theme mode defaults to dark and parses persisted light', () {
-    expect(AppServices.themeModeFrom(null), ThemeMode.dark);
+  test('theme mode defaults to light and parses persisted dark', () {
+    expect(AppServices.themeModeFrom(null), ThemeMode.light);
     expect(AppServices.themeModeFrom('dark'), ThemeMode.dark);
     expect(AppServices.themeModeFrom('light'), ThemeMode.light);
   });

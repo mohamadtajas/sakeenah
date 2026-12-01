@@ -3,18 +3,26 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import '../../data/app_services.dart';
+import '../../data/models/local_date.dart';
 import '../../data/worship/prayer_log.dart';
 import '../../data/worship/prayer_schedule.dart';
 import '../../data/worship/prayer_times_service.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/feature_card.dart';
 import '../../widgets/qibla_dial.dart';
+import 'dashboard_extras.dart';
 
 class DashboardPage extends StatefulWidget {
-  const DashboardPage({super.key, required this.onSelectTab, this.clock});
+  const DashboardPage({
+    super.key,
+    required this.onSelectTab,
+    this.clock,
+    this.refreshToken = 0,
+  });
 
   final ValueChanged<int> onSelectTab;
   final DateTime Function()? clock;
+  final int refreshToken;
 
   @override
   State<DashboardPage> createState() => _DashboardPageState();
@@ -27,6 +35,9 @@ class _DashboardPageState extends State<DashboardPage> {
   DateTime _now = DateTime.now().toUtc();
   PrayerDay? _day;
   PrayerStreak? _streak;
+  DashboardExtras? _extras;
+  AppLifecycleListener? _lifecycle;
+  int _extrasToken = 0;
   bool _unavailable = false;
   int _loadToken = 0;
 
@@ -34,7 +45,9 @@ class _DashboardPageState extends State<DashboardPage> {
   void initState() {
     super.initState();
     _services.prayerSettings.addListener(_refresh);
+    _lifecycle = AppLifecycleListener(onResume: _loadExtras);
     _refresh();
+    unawaited(_loadExtras());
     _ticker = Timer.periodic(const Duration(seconds: 1), (_) {
       if (!mounted) return;
       final now = _nowUtc();
@@ -48,13 +61,30 @@ class _DashboardPageState extends State<DashboardPage> {
   }
 
   @override
+  void didUpdateWidget(covariant DashboardPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.refreshToken != oldWidget.refreshToken) {
+      unawaited(_loadExtras());
+    }
+  }
+
+  @override
   void dispose() {
     _ticker?.cancel();
+    _lifecycle?.dispose();
     _services.prayerSettings.removeListener(_refresh);
     super.dispose();
   }
 
   DateTime _nowUtc() => (widget.clock?.call() ?? DateTime.now()).toUtc();
+
+  Future<void> _loadExtras() async {
+    final token = ++_extrasToken;
+    final dateKey = _schedule?.dateKey ?? localDateKey(DateTime.now());
+    final extras = await loadDashboardExtras(_services, dateKey);
+    if (!mounted || token != _extrasToken) return;
+    setState(() => _extras = extras);
+  }
 
   void _refresh({bool loadDay = true}) {
     _now = _nowUtc();
@@ -79,6 +109,7 @@ class _DashboardPageState extends State<DashboardPage> {
       });
     }
     if (loadDay || dateChanged) _loadDay(schedule.dateKey);
+    if (dateChanged) unawaited(_loadExtras());
   }
 
   Future<void> _loadDay(String date) async {
@@ -138,6 +169,10 @@ class _DashboardPageState extends State<DashboardPage> {
 
     final l10n = AppLocalizations.of(context)!;
     final scheme = Theme.of(context).colorScheme;
+    final extras = _extras;
+    final daily = extras?.dailyAyah;
+    final position = extras?.position;
+    final hasAdhkar = extras != null && extras.adhkarCategories.isNotEmpty;
     return ListView(
       padding: const EdgeInsets.fromLTRB(18, 10, 18, 28),
       children: [
@@ -146,8 +181,21 @@ class _DashboardPageState extends State<DashboardPage> {
           const SizedBox(height: 12),
         ],
         _PrayerHero(schedule: schedule, streak: _streak, nowUtc: _now),
+        if (daily != null) ...[
+          const SizedBox(height: 12),
+          DailyAyahCard(
+            ayah: daily,
+            surah: extras?.dailySurah,
+            onOpen: () => openDashboardReader(
+              context,
+              surah: daily.surah,
+              ayah: daily.number,
+            ),
+          ),
+        ],
         const SizedBox(height: 16),
         Card(
+          key: const ValueKey('dashboard-prayer-card'),
           child: Padding(
             padding: const EdgeInsets.all(16),
             child: Column(
@@ -215,8 +263,50 @@ class _DashboardPageState extends State<DashboardPage> {
             ),
           ),
         ),
+        ListenableBuilder(
+          listenable: _services.playback,
+          builder: (context, _) {
+            final hasReading = position != null;
+            final hasListening = _services.playback.current != null;
+            if (!hasReading && !hasListening) {
+              return const SizedBox.shrink();
+            }
+            return Padding(
+              padding: const EdgeInsets.only(top: 16),
+              child: ContinuationSection(
+                reading: hasReading
+                    ? ContinueReadingCard(
+                        position: position,
+                        surahName: extras?.positionSurahName,
+                        onOpen: () => openDashboardReader(
+                          context,
+                          surah: position.surah,
+                          ayah: position.ayah,
+                        ),
+                      )
+                    : null,
+                listening: hasListening
+                    ? ContinueListeningCard(
+                        services: _services,
+                        onOpen: () => openDashboardPlayer(context, _services),
+                      )
+                    : null,
+              ),
+            );
+          },
+        ),
+        if (hasAdhkar) ...[
+          const SizedBox(height: 16),
+          AdhkarSnapshotCard(
+            categories: extras.adhkarCategories,
+            progress: extras.adhkarProgress,
+            streak: extras.adhkarStreak,
+            onOpen: () => widget.onSelectTab(2),
+          ),
+        ],
         const SizedBox(height: 16),
         LayoutBuilder(
+          key: const ValueKey('dashboard-shortcuts'),
           builder: (context, constraints) {
             final width = (constraints.maxWidth - 12) / 2;
             return Wrap(
@@ -305,9 +395,10 @@ class _PrayerHero extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final next = schedule.nextAt(nowUtc);
     return Container(
+      key: const ValueKey('dashboard-prayer-hero'),
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(26),
+        borderRadius: BorderRadius.circular(16),
         border: Border.all(color: scheme.outline),
         gradient: LinearGradient(
           begin: AlignmentDirectional.topStart,

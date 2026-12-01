@@ -28,6 +28,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settings => 'Settings';
 
   @override
+  String get languageSection => 'Language';
+
+  @override
+  String get languageArabic => 'Arabic';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
   String get comingSoon => 'Coming soon';
 
   @override
@@ -403,6 +412,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get quranContinue => 'Continue reading';
+
+  @override
+  String get dashboardContinueListening => 'Continue listening';
+
+  @override
+  String get dashboardAdhkarProgress => 'Adhkar progress';
 
   @override
   String quranResumeAt(String surah, int ayah) {

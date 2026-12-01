@@ -28,6 +28,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settings => 'الإعدادات';
 
   @override
+  String get languageSection => 'اللغة';
+
+  @override
+  String get languageArabic => 'العربية';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
   String get comingSoon => 'قريبًا';
 
   @override
@@ -403,6 +412,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get quranContinue => 'متابعة القراءة';
+
+  @override
+  String get dashboardContinueListening => 'متابعة الاستماع';
+
+  @override
+  String get dashboardAdhkarProgress => 'تقدّم الأذكار';
 
   @override
   String quranResumeAt(String surah, int ayah) {

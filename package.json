@@ -1,7 +1,7 @@
 {
   "name": "sakeenah",
   "private": true,
-  "version": "0.5.1",
+  "version": "0.6.0",
   "type": "module",
   "description": "سَكينة — Sakeenah. Quran, adhkar, prayer times and free audio.",
   "scripts": {
@@ -9,6 +9,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "check": "svelte-check --tsconfig ./tsconfig.json",
+    "check:theme": "node scripts/check-theme-contrast.mjs",
     "tauri": "tauri",
     "app": "tauri dev",
     "dist": "tauri build",
