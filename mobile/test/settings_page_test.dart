@@ -346,7 +346,7 @@ void main() {
     );
     await tester.pump(const Duration(milliseconds: 400));
 
-    expect(find.text('الإصدار 0.6.0'), findsOneWidget);
+    expect(find.text('الإصدار 0.6.1'), findsOneWidget);
   });
 }
 

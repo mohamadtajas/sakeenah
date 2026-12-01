@@ -9,7 +9,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sakeenah_mobile/data/app_services.dart';
 import 'package:sakeenah_mobile/data/db/app_database.dart';
+import 'package:sakeenah_mobile/data/models/adhkar.dart' as domain;
+import 'package:sakeenah_mobile/data/worship/adhkar_practice.dart';
 import 'package:sakeenah_mobile/data/worship/prayer_settings.dart';
+import 'package:sakeenah_mobile/features/dashboard/dashboard_extras.dart';
 import 'package:sakeenah_mobile/features/dashboard/dashboard_page.dart';
 import 'package:sakeenah_mobile/l10n/app_localizations.dart';
 import 'package:sakeenah_mobile/theme/sakeenah_theme.dart';
@@ -33,7 +36,10 @@ void main() {
         .go();
   });
 
-  Future<void> pumpDashboard(WidgetTester tester) async {
+  Future<void> pumpDashboard(
+    WidgetTester tester, {
+    DashboardReaderOpener? openReader,
+  }) async {
     await tester.pumpWidget(
       MaterialApp(
         locale: const Locale('ar'),
@@ -49,6 +55,7 @@ void main() {
           body: DashboardPage(
             onSelectTab: (_) {},
             clock: () => DateTime.utc(2026, 11, 26, 3),
+            openReader: openReader,
           ),
         ),
       ),
@@ -206,6 +213,118 @@ void main() {
       find.byKey(const ValueKey('dashboard-continue-reading-label')),
     );
     expect(label.data, contains('4'));
+  });
+
+  testWidgets('refreshes continue reading after the reader closes', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(900, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await AppServices.current.quranReader.savePosition(1, 4);
+    int? openedSurah;
+    int? openedAyah;
+    await pumpDashboard(
+      tester,
+      openReader: (context, {required surah, ayah}) async {
+        openedSurah = surah;
+        openedAyah = ayah;
+        await AppServices.current.quranReader.savePosition(2, 255);
+      },
+    );
+
+    await tester.tap(find.byKey(const ValueKey('dashboard-continue-reading')));
+    await tester.pumpAndSettle();
+
+    expect(openedSurah, 1);
+    expect(openedAyah, 4);
+    final label = tester.widget<Text>(
+      find.byKey(const ValueKey('dashboard-continue-reading-label')),
+    );
+    expect(label.data, contains('255'));
+  });
+
+  testWidgets('adhkar snapshot fits small phones at 2x with progress', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    const categories = [
+      domain.AdhkarCategory(
+        id: 'morning',
+        title: 'أذكار الصباح',
+        featured: true,
+        itemCount: 24,
+        streakKey: 'morning',
+      ),
+      domain.AdhkarCategory(
+        id: 'evening',
+        title: 'أذكار المساء',
+        featured: true,
+        itemCount: 22,
+        streakKey: 'evening',
+      ),
+    ];
+    const progress = {
+      'morning': AdhkarCategoryProgress(
+        completedItems: 24,
+        totalItems: 24,
+        completedRepeats: 358,
+        totalRepeats: 358,
+      ),
+      'evening': AdhkarCategoryProgress(
+        completedItems: 22,
+        totalItems: 22,
+        completedRepeats: 257,
+        totalRepeats: 257,
+      ),
+    };
+    const streak = AdhkarStreak(
+      current: 12,
+      best: 30,
+      todayMorning: true,
+      todayEvening: false,
+    );
+
+    for (final locale in const [Locale('ar'), Locale('en')]) {
+      for (final width in const [320.0, 360.0]) {
+        tester.view.physicalSize = Size(width, 640);
+        await tester.pumpWidget(
+          MaterialApp(
+            locale: locale,
+            supportedLocales: AppLocalizations.supportedLocales,
+            localizationsDelegates: const [
+              AppLocalizations.delegate,
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            theme: SakeenahTheme.light(),
+            builder: (context, child) => MediaQuery(
+              data: MediaQuery.of(context)
+                  .copyWith(textScaler: const TextScaler.linear(2)),
+              child: child!,
+            ),
+            home: Scaffold(
+              body: SingleChildScrollView(
+                child: AdhkarSnapshotCard(
+                  categories: categories,
+                  progress: progress,
+                  streak: streak,
+                  onOpen: () {},
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pump(const Duration(milliseconds: 100));
+        expect(tester.takeException(), isNull);
+      }
+    }
   });
 
   testWidgets('omits continuation when there is no saved position', (

@@ -1,7 +1,7 @@
 name: sakeenah_mobile
 description: "Sakeenah — Quran, prayer times, adhkar and audio."
 publish_to: "none"
-version: 0.6.0+1
+version: 0.6.1+2
 
 environment:
   sdk: ^3.14.0
