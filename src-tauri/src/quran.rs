@@ -153,14 +153,26 @@ pub fn pages() -> &'static [Page] {
     &data().pages
 }
 
+/// Number of ayat in the mushaf; the daily cycle repeats after this many days.
+pub const DAILY_AYAH_CYCLE: i64 = 6236;
+
+/// 0-based index of the ayah of the day.
+///
+/// The rule is shared with the mobile app
+/// (`mobile/lib/data/worship/daily_ayah.dart`): the index advances by exactly
+/// one ayah per calendar day. `shared/daily-ayah-vectors.json` locks it on
+/// both sides.
+pub fn daily_index(date: NaiveDate) -> usize {
+    (date.num_days_from_ce() as i64).rem_euclid(DAILY_AYAH_CYCLE) as usize
+}
+
 /// A stable ayah for a local date; advances by one ayah each day.
 pub fn daily(date: NaiveDate) -> Option<Ayah> {
     let ayahs = &data().ayahs;
     if ayahs.is_empty() {
         return None;
     }
-    let index = (date.num_days_from_ce() as i64).rem_euclid(ayahs.len() as i64) as usize;
-    Some(to_ayah(&ayahs[index]))
+    Some(to_ayah(&ayahs[daily_index(date) % ayahs.len()]))
 }
 
 #[cfg(test)]
@@ -258,6 +270,42 @@ mod tests {
         assert_eq!(count, 15);
         assert!(surah_ayahs(7)[205].sajda);
         assert!(!surah_ayahs(2)[0].sajda);
+    }
+
+    #[test]
+    fn daily_index_matches_the_shared_contract() {
+        #[derive(Deserialize)]
+        struct Fixture {
+            ayah_count: usize,
+            vectors: Vec<Vector>,
+        }
+
+        #[derive(Deserialize)]
+        struct Vector {
+            date: String,
+            index: usize,
+        }
+
+        let fixture: Fixture =
+            serde_json::from_str(include_str!("../../shared/daily-ayah-vectors.json"))
+                .expect("shared daily ayah vectors parse");
+        assert_eq!(fixture.ayah_count, total_ayahs());
+        assert_eq!(fixture.ayah_count as i64, DAILY_AYAH_CYCLE);
+
+        for vector in fixture.vectors {
+            let date = NaiveDate::parse_from_str(&vector.date, "%Y-%m-%d").unwrap();
+            assert_eq!(daily_index(date), vector.index, "{}", vector.date);
+            assert!(daily_index(date) < total_ayahs());
+            assert_eq!(
+                (daily(date).unwrap().surah, daily(date).unwrap().number),
+                (
+                    to_ayah(&data().ayahs[vector.index]).surah,
+                    to_ayah(&data().ayahs[vector.index]).number
+                ),
+                "{}",
+                vector.date
+            );
+        }
     }
 
     #[test]

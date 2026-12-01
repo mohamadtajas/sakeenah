@@ -1,14 +1,21 @@
 const _quranAyahCount = 6236;
 
-/// A stable 1-based ayah ordinal for the day, used by the daily-ayah card.
+/// A stable 1-based ayah ordinal for the day.
 ///
-/// FNV-1a over the full `YYYY-MM-DD` key spreads dates across the whole Quran;
-/// a plain digit sum would collapse the year into a handful of ayat.
+/// The rule is shared with the desktop app (`src-tauri/src/quran.rs`): the
+/// ordinal advances by exactly one ayah per calendar day, so both apps show
+/// the same ayah on the same date. `shared/daily-ayah-vectors.json` locks the
+/// rule on both sides.
 int dailyAyahOrdinal(String dateKey) {
-  var hash = 0x811c9dc5;
-  for (final unit in dateKey.codeUnits) {
-    hash ^= unit;
-    hash = (hash * 0x01000193) & 0xffffffff;
-  }
-  return hash % _quranAyahCount + 1;
+  final parsed = DateTime.tryParse(dateKey);
+  final date = parsed ?? DateTime.now();
+  // Drop any time zone so the count is calendar days only.
+  final daysSinceCe =
+      DateTime.utc(
+        date.year,
+        date.month,
+        date.day,
+      ).difference(DateTime.utc(1, 1, 1)).inDays +
+      1;
+  return daysSinceCe % _quranAyahCount + 1;
 }
