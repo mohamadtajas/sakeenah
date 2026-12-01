@@ -69,10 +69,17 @@ Future<DashboardExtras> loadDashboardExtras(
     categories = (await services.adhkar.categories(featuredOnly: true))
         .where((category) => category.hasStreak)
         .toList(growable: false);
-    progress = await services.adhkarPractice.allCategoryProgress(dateKey);
-    streak = await services.adhkarPractice.streak(dateKey);
   } catch (_) {
-    // The adhkar snapshot is optional.
+    categories = const [];
+  }
+  if (categories.isNotEmpty) {
+    try {
+      progress = await services.adhkarPractice.allCategoryProgress(dateKey);
+      streak = await services.adhkarPractice.streak(dateKey);
+    } catch (_) {
+      // Progress without reliable data would look like zero progress.
+      categories = const [];
+    }
   }
 
   return DashboardExtras(
@@ -301,11 +308,22 @@ class ContinueListeningCard extends StatelessWidget {
                             color: scheme.onSurfaceVariant,
                           ),
                         ),
+                        Text(
+                          '${track.subtitle} · ${track.reciterName}',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 9,
+                            color: scheme.onSurfaceVariant,
+                          ),
+                        ),
                       ],
                     ),
                   ),
                   IconButton(
-                    tooltip: l10n.audioPlay,
+                    tooltip: services.playback.playing
+                        ? l10n.audioPause
+                        : l10n.audioPlay,
                     onPressed: services.playback.toggle,
                     icon: Icon(
                       services.playback.playing
@@ -341,6 +359,14 @@ class ContinuationSection extends StatelessWidget {
     if (children.length == 1) return children.single;
     return LayoutBuilder(
       builder: (context, constraints) {
+        final scale = MediaQuery.textScalerOf(context).scale(1);
+        final stack = constraints.maxWidth < 420 || scale > 1.3;
+        if (stack) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [children[0], const SizedBox(height: 10), children[1]],
+          );
+        }
         final width = (constraints.maxWidth - 10) / 2;
         return Wrap(
           spacing: 10,
@@ -383,25 +409,34 @@ class AdhkarSnapshotCard extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  Text(
-                    category.streakKey == 'evening'
-                        ? l10n.adhkarEvening
-                        : l10n.adhkarMorning,
-                    style: TextStyle(
-                      fontSize: 10,
-                      fontWeight: FontWeight.w600,
-                      color: scheme.onSurface,
+                  Expanded(
+                    child: Text(
+                      category.streakKey == 'evening'
+                          ? l10n.adhkarEvening
+                          : l10n.adhkarMorning,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 10,
+                        fontWeight: FontWeight.w600,
+                        color: scheme.onSurface,
+                      ),
                     ),
                   ),
-                  const Spacer(),
-                  Text(
-                    l10n.adhkarCategoryProgress(
-                      current?.completedItems ?? 0,
-                      category.itemCount,
-                    ),
-                    style: TextStyle(
-                      fontSize: 9,
-                      color: scheme.onSurfaceVariant,
+                  const SizedBox(width: 6),
+                  Flexible(
+                    child: Text(
+                      l10n.adhkarCategoryProgress(
+                        current?.completedItems ?? 0,
+                        category.itemCount,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      textAlign: TextAlign.end,
+                      style: TextStyle(
+                        fontSize: 9,
+                        color: scheme.onSurfaceVariant,
+                      ),
                     ),
                   ),
                   const SizedBox(width: 6),
@@ -450,24 +485,34 @@ class AdhkarSnapshotCard extends StatelessWidget {
                     color: scheme.primary,
                   ),
                   const SizedBox(width: 7),
-                  Text(
-                    l10n.dashboardAdhkarProgress,
-                    style: TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w700,
-                      color: scheme.onSurface,
-                    ),
-                  ),
-                  const Spacer(),
-                  if (streak != null && streak!.current > 0)
-                    Text(
-                      l10n.adhkarStreakCount(streak!.current),
+                  Expanded(
+                    child: Text(
+                      l10n.dashboardAdhkarProgress,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        fontSize: 9,
-                        fontWeight: FontWeight.w600,
-                        color: scheme.secondary,
+                        fontSize: 11,
+                        fontWeight: FontWeight.w700,
+                        color: scheme.onSurface,
                       ),
                     ),
+                  ),
+                  if (streak != null && streak!.current > 0) ...[
+                    const SizedBox(width: 6),
+                    Flexible(
+                      child: Text(
+                        l10n.adhkarStreakCount(streak!.current),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        textAlign: TextAlign.end,
+                        style: TextStyle(
+                          fontSize: 9,
+                          fontWeight: FontWeight.w600,
+                          color: scheme.secondary,
+                        ),
+                      ),
+                    ),
+                  ],
                 ],
               ),
               const SizedBox(height: 10),
@@ -480,13 +525,19 @@ class AdhkarSnapshotCard extends StatelessWidget {
   }
 }
 
-/// Opens the saved reader position or the full player.
-void openDashboardReader(
+typedef DashboardReaderOpener = Future<void> Function(
+  BuildContext context, {
+  required int surah,
+  int? ayah,
+});
+
+/// Opens the saved reader position and completes when the reader is popped.
+Future<void> openDashboardReader(
   BuildContext context, {
   required int surah,
   int? ayah,
 }) {
-  Navigator.of(context).push(
+  return Navigator.of(context).push<void>(
     MaterialPageRoute<void>(
       builder: (_) => QuranReaderPage.surah(surah: surah, initialAyah: ayah),
     ),

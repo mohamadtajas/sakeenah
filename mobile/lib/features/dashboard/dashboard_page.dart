@@ -18,11 +18,13 @@ class DashboardPage extends StatefulWidget {
     required this.onSelectTab,
     this.clock,
     this.refreshToken = 0,
+    this.openReader,
   });
 
   final ValueChanged<int> onSelectTab;
   final DateTime Function()? clock;
   final int refreshToken;
+  final DashboardReaderOpener? openReader;
 
   @override
   State<DashboardPage> createState() => _DashboardPageState();
@@ -84,6 +86,15 @@ class _DashboardPageState extends State<DashboardPage> {
     final extras = await loadDashboardExtras(_services, dateKey);
     if (!mounted || token != _extrasToken) return;
     setState(() => _extras = extras);
+  }
+
+  Future<void> _openReader(int surah, {int? ayah}) async {
+    await (widget.openReader ?? openDashboardReader)(
+      context,
+      surah: surah,
+      ayah: ayah,
+    );
+    if (mounted) unawaited(_loadExtras());
   }
 
   void _refresh({bool loadDay = true}) {
@@ -186,11 +197,7 @@ class _DashboardPageState extends State<DashboardPage> {
           DailyAyahCard(
             ayah: daily,
             surah: extras?.dailySurah,
-            onOpen: () => openDashboardReader(
-              context,
-              surah: daily.surah,
-              ayah: daily.number,
-            ),
+            onOpen: () => _openReader(daily.surah, ayah: daily.number),
           ),
         ],
         const SizedBox(height: 16),
@@ -278,11 +285,8 @@ class _DashboardPageState extends State<DashboardPage> {
                     ? ContinueReadingCard(
                         position: position,
                         surahName: extras?.positionSurahName,
-                        onOpen: () => openDashboardReader(
-                          context,
-                          surah: position.surah,
-                          ayah: position.ayah,
-                        ),
+                        onOpen: () =>
+                            _openReader(position.surah, ayah: position.ayah),
                       )
                     : null,
                 listening: hasListening
