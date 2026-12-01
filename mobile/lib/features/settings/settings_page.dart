@@ -1201,7 +1201,7 @@ class _SettingsPageState extends State<SettingsPage> {
           const SizedBox(height: 14),
           Center(
             child: Text(
-              l10n.versionLine('0.6.0'),
+              l10n.versionLine('0.6.1'),
               style: Theme.of(context).textTheme.labelSmall
                   ?.copyWith(color: scheme.onSurfaceVariant),
             ),
