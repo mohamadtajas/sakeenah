@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../data/app_services.dart';
 import '../../data/audio/quran_audio_catalog.dart';
 import '../../data/cities.dart';
+import '../../generated/app_version.g.dart';
 import '../../data/location/device_location.dart';
 import '../../data/location/location_service.dart';
 import '../../data/models/adhan.dart';
@@ -1201,7 +1202,7 @@ class _SettingsPageState extends State<SettingsPage> {
           const SizedBox(height: 14),
           Center(
             child: Text(
-              l10n.versionLine('0.6.1'),
+              l10n.versionLine(appVersion),
               style: Theme.of(context).textTheme.labelSmall
                   ?.copyWith(color: scheme.onSurfaceVariant),
             ),
