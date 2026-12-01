@@ -319,6 +319,35 @@ void main() {
     expect(find.text('لم يتم منح إذن الإشعارات.'), findsOneWidget);
     expect(notifications.events, isEmpty);
   });
+
+  testWidgets('settings footer shows the current app version', (tester) async {
+    tester.view.physicalSize = const Size(1000, 7000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('ar'),
+        theme: SakeenahTheme.light(),
+        supportedLocales: AppLocalizations.supportedLocales,
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        home: SettingsPage(
+          themeMode: ThemeMode.dark,
+          onThemeChanged: (_) {},
+          location: AppServices.current.location,
+        ),
+      ),
+    );
+    await tester.pump(const Duration(milliseconds: 400));
+
+    expect(find.text('الإصدار 0.6.0'), findsOneWidget);
+  });
 }
 
 class _FakeLocationService implements LocationService {

@@ -139,7 +139,7 @@ class AppServices {
       _playback ??= PlaybackController(JustAudioEngine());
 
   static ThemeMode themeModeFrom(String? raw) =>
-      raw == 'light' ? ThemeMode.light : ThemeMode.dark;
+      raw == 'dark' ? ThemeMode.dark : ThemeMode.light;
 
   static Locale localeFrom(String? raw) =>
       raw == 'en' ? const Locale('en') : const Locale('ar');

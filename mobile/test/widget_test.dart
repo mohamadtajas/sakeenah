@@ -183,10 +183,18 @@ void main() {
     await pumpUi(tester);
     expect(find.text('الإعدادات'), findsWidgets);
 
+    var context = tester.element(find.byType(SettingsPage));
+    expect(Theme.of(context).brightness, Brightness.light);
+
+    await tester.tap(find.byIcon(Icons.dark_mode_outlined));
+    await pumpUi(tester);
+    context = tester.element(find.byType(SettingsPage));
+    expect(Theme.of(context).brightness, Brightness.dark);
+    expect(AppServices.current.themeMode.value, ThemeMode.dark);
+
     await tester.tap(find.byIcon(Icons.light_mode_outlined));
     await pumpUi(tester);
-
-    final context = tester.element(find.byType(SettingsPage));
+    context = tester.element(find.byType(SettingsPage));
     expect(Theme.of(context).brightness, Brightness.light);
     expect(AppServices.current.themeMode.value, ThemeMode.light);
     expect(
