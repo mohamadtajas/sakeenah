@@ -183,6 +183,8 @@
   "quranMakkah": "Makkan",
   "quranMadinah": "Madinan",
   "quranContinue": "Continue reading",
+  "dashboardContinueListening": "Continue listening",
+  "dashboardAdhkarProgress": "Adhkar progress",
   "quranResumeAt": "{surah} · Ayah {ayah}",
   "quranBookmarkAt": "{surah} · Ayah {ayah}",
   "quranRemoveBookmark": "Remove bookmark",

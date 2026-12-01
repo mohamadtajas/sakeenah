@@ -842,6 +842,18 @@ abstract class AppLocalizations {
   /// **'متابعة القراءة'**
   String get quranContinue;
 
+  /// No description provided for @dashboardContinueListening.
+  ///
+  /// In ar, this message translates to:
+  /// **'متابعة الاستماع'**
+  String get dashboardContinueListening;
+
+  /// No description provided for @dashboardAdhkarProgress.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقدّم الأذكار'**
+  String get dashboardAdhkarProgress;
+
   /// No description provided for @quranResumeAt.
   ///
   /// In ar, this message translates to:

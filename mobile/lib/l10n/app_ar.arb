@@ -183,6 +183,8 @@
   "quranMakkah": "مكية",
   "quranMadinah": "مدنية",
   "quranContinue": "متابعة القراءة",
+  "dashboardContinueListening": "متابعة الاستماع",
+  "dashboardAdhkarProgress": "تقدّم الأذكار",
   "quranResumeAt": "{surah} · الآية {ayah}",
   "quranBookmarkAt": "{surah} · الآية {ayah}",
   "quranRemoveBookmark": "إزالة العلامة",

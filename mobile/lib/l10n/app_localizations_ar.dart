@@ -414,6 +414,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get quranContinue => 'متابعة القراءة';
 
   @override
+  String get dashboardContinueListening => 'متابعة الاستماع';
+
+  @override
+  String get dashboardAdhkarProgress => 'تقدّم الأذكار';
+
+  @override
   String quranResumeAt(String surah, int ayah) {
     return '$surah · الآية $ayah';
   }

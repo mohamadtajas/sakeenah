@@ -28,6 +28,9 @@ void main() {
     await AppServices.current.updatePrayerSettings(
       PrayerSettings.defaults(timezone: 'Asia/Riyadh'),
     );
+    await AppServices.current.database
+        .delete(AppServices.current.database.readerState)
+        .go();
   });
 
   Future<void> pumpDashboard(WidgetTester tester) async {
@@ -157,6 +160,67 @@ void main() {
     expect(
       (await AppServices.current.prayerLog.day('2026-11-26')).excused,
       isFalse,
+    );
+  });
+
+  testWidgets('shows daily ayah in the second row', (tester) async {
+    tester.view.physicalSize = const Size(900, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await pumpDashboard(tester);
+
+    final hero = tester.getTopLeft(
+      find.byKey(const ValueKey('dashboard-prayer-hero')),
+    );
+    final ayah = tester.getTopLeft(
+      find.byKey(const ValueKey('dashboard-daily-ayah')),
+    );
+    final prayers = tester.getTopLeft(
+      find.byKey(const ValueKey('dashboard-prayer-card')),
+    );
+    expect(hero.dy, lessThan(ayah.dy));
+    expect(ayah.dy, lessThan(prayers.dy));
+    expect(find.textContaining('آية اليوم'), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey('dashboard-daily-ayah-label')),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('continue reading shows the saved position', (tester) async {
+    tester.view.physicalSize = const Size(900, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await AppServices.current.quranReader.savePosition(1, 4);
+    await pumpDashboard(tester);
+
+    expect(
+      find.byKey(const ValueKey('dashboard-continue-reading')),
+      findsOneWidget,
+    );
+    final label = tester.widget<Text>(
+      find.byKey(const ValueKey('dashboard-continue-reading-label')),
+    );
+    expect(label.data, contains('4'));
+  });
+
+  testWidgets('omits continuation when there is no saved position', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(900, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await pumpDashboard(tester);
+
+    expect(
+      find.byKey(const ValueKey('dashboard-continue-reading')),
+      findsNothing,
     );
   });
 }

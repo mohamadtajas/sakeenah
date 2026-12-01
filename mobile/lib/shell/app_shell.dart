@@ -34,6 +34,7 @@ class AppShell extends StatefulWidget {
 
 class _AppShellState extends State<AppShell> {
   int _index = 0;
+  int _dashboardRefresh = 0;
   bool _locationPrompted = false;
   AppLifecycleListener? _lifecycle;
   StreamSubscription<Uri?>? _widgetClicks;
@@ -127,13 +128,16 @@ class _AppShellState extends State<AppShell> {
     );
   }
 
-  void _select(int index) => setState(() => _index = index);
+  void _select(int index) => setState(() {
+    _index = index;
+    if (index == 0) _dashboardRefresh++;
+  });
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final pages = [
-      DashboardPage(onSelectTab: _select),
+      DashboardPage(onSelectTab: _select, refreshToken: _dashboardRefresh),
       const MushafPage(),
       AdhkarPage(onSelectTab: _select),
       const AudioPage(),
