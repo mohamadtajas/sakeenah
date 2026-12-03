@@ -7,7 +7,7 @@ import 'generated_migrations/schema.dart';
 
 void main() {
   test(
-    'fresh database contains content and user tables at version 4',
+    'fresh database contains content and user tables at version 5',
     () async {
       final db = AppDatabase.memory();
       addTearDown(db.close);
@@ -32,6 +32,8 @@ void main() {
           'adhkar_progress',
           'adhkar_logs',
           'prayer_logs',
+          'anasheed_playlists',
+          'anasheed_playlist_tracks',
         ]),
       );
 
@@ -39,7 +41,7 @@ void main() {
           .customSelect('PRAGMA user_version')
           .map((row) => row.read<int>('user_version'))
           .getSingle();
-      expect(version, 4);
+      expect(version, 5);
 
       final foreignKeys = await db
           .customSelect('PRAGMA foreign_keys')
@@ -74,7 +76,7 @@ void main() {
     );
 
     final db = AppDatabase(old.newConnection());
-    await verifier.migrateAndValidate(db, 4);
+    await verifier.migrateAndValidate(db, 5);
 
     final surahs = await db.select(db.surahs).get();
     expect(surahs, hasLength(1));
@@ -102,7 +104,7 @@ void main() {
       );
 
       final db = AppDatabase(old.newConnection());
-      await verifier.migrateAndValidate(db, 4);
+      await verifier.migrateAndValidate(db, 5);
 
       final prayers = await db
           .customSelect('SELECT date, prayer, status FROM prayer_logs')
@@ -133,7 +135,7 @@ void main() {
     );
 
     final db = AppDatabase(old.newConnection());
-    await verifier.migrateAndValidate(db, 4);
+    await verifier.migrateAndValidate(db, 5);
 
     final rows = await db
         .customSelect(
@@ -149,13 +151,33 @@ void main() {
     await db.close();
   });
 
+  test('v4 data survives the playlist migration', () async {
+    final verifier = SchemaVerifier(GeneratedHelper());
+    final old = await verifier.schemaAt(4);
+    old.rawDatabase.execute(
+      'INSERT INTO prayer_logs (date, prayer, status) VALUES (?, ?, ?)',
+      ['2026-12-03', 'fajr', 'onTime'],
+    );
+
+    final db = AppDatabase(old.newConnection());
+    await verifier.migrateAndValidate(db, 5);
+
+    final prayers = await db.select(db.prayerLogs).get();
+    expect(prayers, hasLength(1));
+    expect(prayers.single.date, '2026-12-03');
+    expect(await db.select(db.anasheedPlaylists).get(), isEmpty);
+    expect(await db.select(db.anasheedPlaylistTracks).get(), isEmpty);
+
+    await db.close();
+  });
+
   test('a failed upgrade rolls back every earlier migration step', () async {
     final verifier = SchemaVerifier(GeneratedHelper());
     final old = await verifier.schemaAt(1);
     old.rawDatabase.execute('CREATE TABLE prayer_logs (x TEXT)');
 
     final db = AppDatabase(old.newConnection());
-    await expectLater(verifier.migrateAndValidate(db, 4), throwsA(anything));
+    await expectLater(verifier.migrateAndValidate(db, 5), throwsA(anything));
 
     final tables = old.rawDatabase
         .select("SELECT name FROM sqlite_master WHERE type = 'table'")
@@ -179,3 +201,4 @@ Future<Map<String, String>> _columns(GeneratedDatabase db, String table) async {
     for (final row in rows) row.read<String>('name'): row.read<String>('type'),
   };
 }
+

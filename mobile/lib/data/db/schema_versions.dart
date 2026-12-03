@@ -1100,10 +1100,370 @@ class Shape14 extends i0.VersionedTable {
       columnsByName['updated_at']! as i1.GeneratedColumn<int>;
 }
 
+final class Schema5 extends i0.VersionedSchema {
+  Schema5({required super.database}) : super(version: 5);
+  @override
+  late final List<i1.DatabaseSchemaEntity> entities = [
+    surahs,
+    ayahs,
+    juzs,
+    quranPages,
+    adhkarCategories,
+    adhkarItems,
+    settings,
+    bookmarks,
+    readerState,
+    adhkarProgress,
+    adhkarLogs,
+    prayerLogs,
+    anasheedPlaylists,
+    anasheedPlaylistTracks,
+    ayahsJuz,
+    ayahsPage,
+    adhkarItemsCategory,
+    bookmarksAyah,
+    adhkarLogsStreak,
+    anasheedTracksPlaylist,
+    anasheedTracksUnique,
+  ];
+  late final Shape0 surahs = Shape0(
+    source: i0.VersionedTable(
+      entityName: 'surahs',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(number)'],
+      columns: [
+        _column_0,
+        _column_1,
+        _column_2,
+        _column_3,
+        _column_4,
+        _column_5,
+        _column_6,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape1 ayahs = Shape1(
+    source: i0.VersionedTable(
+      entityName: 'ayahs',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(surah, ayah)'],
+      columns: [
+        _column_7,
+        _column_8,
+        _column_9,
+        _column_10,
+        _column_11,
+        _column_12,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape2 juzs = Shape2(
+    source: i0.VersionedTable(
+      entityName: 'juzs',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(number)'],
+      columns: [_column_0, _column_7, _column_8, _column_4],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape3 quranPages = Shape3(
+    source: i0.VersionedTable(
+      entityName: 'quran_pages',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(number)'],
+      columns: [_column_0, _column_7, _column_8],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape4 adhkarCategories = Shape4(
+    source: i0.VersionedTable(
+      entityName: 'adhkar_categories',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [_column_13, _column_14, _column_15, _column_16, _column_17],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape5 adhkarItems = Shape5(
+    source: i0.VersionedTable(
+      entityName: 'adhkar_items',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_13,
+        _column_18,
+        _column_9,
+        _column_19,
+        _column_20,
+        _column_17,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape6 settings = Shape6(
+    source: i0.VersionedTable(
+      entityName: 'settings',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY("key")'],
+      columns: [_column_21, _column_22, _column_23],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape7 bookmarks = Shape7(
+    source: i0.VersionedTable(
+      entityName: 'bookmarks',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: [],
+      columns: [_column_24, _column_25, _column_8, _column_26],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape8 readerState = Shape8(
+    source: i0.VersionedTable(
+      entityName: 'reader_state',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [_column_27, _column_25, _column_8, _column_23],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape14 adhkarProgress = Shape14(
+    source: i0.VersionedTable(
+      entityName: 'adhkar_progress',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(item_id)'],
+      columns: [_column_28, _column_35, _column_29, _column_23],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape12 adhkarLogs = Shape12(
+    source: i0.VersionedTable(
+      entityName: 'adhkar_logs',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: [],
+      columns: [_column_24, _column_30, _column_35, _column_31],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape13 prayerLogs = Shape13(
+    source: i0.VersionedTable(
+      entityName: 'prayer_logs',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(date, prayer)'],
+      columns: [_column_36, _column_33, _column_34],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape15 anasheedPlaylists = Shape15(
+    source: i0.VersionedTable(
+      entityName: 'anasheed_playlists',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: [],
+      columns: [_column_24, _column_1, _column_26, _column_17],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape16 anasheedPlaylistTracks = Shape16(
+    source: i0.VersionedTable(
+      entityName: 'anasheed_playlist_tracks',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: [],
+      columns: [
+        _column_24,
+        _column_37,
+        _column_38,
+        _column_39,
+        _column_14,
+        _column_40,
+        _column_41,
+        _column_42,
+        _column_43,
+        _column_44,
+        _column_20,
+        _column_45,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  final i1.Index ayahsJuz = i1.Index(
+    'ayahs_juz',
+    'CREATE INDEX ayahs_juz ON ayahs (juz)',
+  );
+  final i1.Index ayahsPage = i1.Index(
+    'ayahs_page',
+    'CREATE INDEX ayahs_page ON ayahs (page)',
+  );
+  final i1.Index adhkarItemsCategory = i1.Index(
+    'adhkar_items_category',
+    'CREATE INDEX adhkar_items_category ON adhkar_items (category_id)',
+  );
+  final i1.Index bookmarksAyah = i1.Index(
+    'bookmarks_ayah',
+    'CREATE UNIQUE INDEX bookmarks_ayah ON bookmarks (surah, ayah)',
+  );
+  final i1.Index adhkarLogsStreak = i1.Index(
+    'adhkar_logs_streak',
+    'CREATE INDEX adhkar_logs_streak ON adhkar_logs (streak_key, local_date)',
+  );
+  final i1.Index anasheedTracksPlaylist = i1.Index(
+    'anasheed_tracks_playlist',
+    'CREATE INDEX anasheed_tracks_playlist ON anasheed_playlist_tracks (playlist_id)',
+  );
+  final i1.Index anasheedTracksUnique = i1.Index(
+    'anasheed_tracks_unique',
+    'CREATE UNIQUE INDEX anasheed_tracks_unique ON anasheed_playlist_tracks (playlist_id, track_id)',
+  );
+}
+
+class Shape15 extends i0.VersionedTable {
+  Shape15({required super.source, required super.alias}) : super.aliased();
+  i1.GeneratedColumn<int> get id =>
+      columnsByName['id']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get name =>
+      columnsByName['name']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get createdAt =>
+      columnsByName['created_at']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get sortOrder =>
+      columnsByName['sort_order']! as i1.GeneratedColumn<int>;
+}
+
+class Shape16 extends i0.VersionedTable {
+  Shape16({required super.source, required super.alias}) : super.aliased();
+  i1.GeneratedColumn<int> get id =>
+      columnsByName['id']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get playlistId =>
+      columnsByName['playlist_id']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get position =>
+      columnsByName['position']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get trackId =>
+      columnsByName['track_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get title =>
+      columnsByName['title']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get creator =>
+      columnsByName['creator']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get licence =>
+      columnsByName['licence']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get licenceVersion =>
+      columnsByName['licence_version']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get audioUrl =>
+      columnsByName['audio_url']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get landingUrl =>
+      columnsByName['landing_url']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get source =>
+      columnsByName['source']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get durationMs =>
+      columnsByName['duration_ms']! as i1.GeneratedColumn<int>;
+}
+
+i1.GeneratedColumn<int> _column_37(String aliasedName) =>
+    i1.GeneratedColumn<int>(
+      'playlist_id',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.int,
+      $customConstraints:
+          'NOT NULL REFERENCES anasheed_playlists(id)ON DELETE CASCADE',
+    );
+i1.GeneratedColumn<int> _column_38(String aliasedName) =>
+    i1.GeneratedColumn<int>(
+      'position',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.int,
+      $customConstraints: 'NOT NULL',
+    );
+i1.GeneratedColumn<String> _column_39(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'track_id',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NOT NULL',
+    );
+i1.GeneratedColumn<String> _column_40(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'creator',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NOT NULL',
+    );
+i1.GeneratedColumn<String> _column_41(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'licence',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NOT NULL',
+    );
+i1.GeneratedColumn<String> _column_42(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'licence_version',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NOT NULL',
+    );
+i1.GeneratedColumn<String> _column_43(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'audio_url',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NOT NULL',
+    );
+i1.GeneratedColumn<String> _column_44(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'landing_url',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NOT NULL',
+    );
+i1.GeneratedColumn<int> _column_45(String aliasedName) =>
+    i1.GeneratedColumn<int>(
+      'duration_ms',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.int,
+      $customConstraints: 'NOT NULL DEFAULT 0',
+      defaultValue: const i1.CustomExpression('0'),
+    );
 i0.MigrationStepWithVersion migrationSteps({
   required Future<void> Function(i1.Migrator m, Schema2 schema) from1To2,
   required Future<void> Function(i1.Migrator m, Schema3 schema) from2To3,
   required Future<void> Function(i1.Migrator m, Schema4 schema) from3To4,
+  required Future<void> Function(i1.Migrator m, Schema5 schema) from4To5,
 }) {
   return (currentVersion, database) async {
     switch (currentVersion) {
@@ -1122,6 +1482,11 @@ i0.MigrationStepWithVersion migrationSteps({
         final migrator = i1.Migrator(database, schema);
         await from3To4(migrator, schema);
         return 4;
+      case 4:
+        final schema = Schema5(database: database);
+        final migrator = i1.Migrator(database, schema);
+        await from4To5(migrator, schema);
+        return 5;
       default:
         throw ArgumentError.value('Unknown migration from $currentVersion');
     }
@@ -1132,10 +1497,12 @@ i1.OnUpgrade stepByStep({
   required Future<void> Function(i1.Migrator m, Schema2 schema) from1To2,
   required Future<void> Function(i1.Migrator m, Schema3 schema) from2To3,
   required Future<void> Function(i1.Migrator m, Schema4 schema) from3To4,
+  required Future<void> Function(i1.Migrator m, Schema5 schema) from4To5,
 }) => i0.VersionedSchema.stepByStepHelper(
   step: migrationSteps(
     from1To2: from1To2,
     from2To3: from2To3,
     from3To4: from3To4,
+    from4To5: from4To5,
   ),
 );

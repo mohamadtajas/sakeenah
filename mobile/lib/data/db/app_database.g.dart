@@ -3910,6 +3910,1011 @@ class PrayerLogsCompanion extends UpdateCompanion<PrayerLog> {
   }
 }
 
+class $AnasheedPlaylistsTable extends AnasheedPlaylists
+    with TableInfo<$AnasheedPlaylistsTable, AnasheedPlaylist> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $AnasheedPlaylistsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sortOrderMeta = const VerificationMeta(
+    'sortOrder',
+  );
+  @override
+  late final GeneratedColumn<int> sortOrder = GeneratedColumn<int>(
+    'sort_order',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, name, createdAt, sortOrder];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'anasheed_playlists';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<AnasheedPlaylist> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('sort_order')) {
+      context.handle(
+        _sortOrderMeta,
+        sortOrder.isAcceptableOrUnknown(data['sort_order']!, _sortOrderMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_sortOrderMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  AnasheedPlaylist map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return AnasheedPlaylist(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      sortOrder: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}sort_order'],
+      )!,
+    );
+  }
+
+  @override
+  $AnasheedPlaylistsTable createAlias(String alias) {
+    return $AnasheedPlaylistsTable(attachedDatabase, alias);
+  }
+}
+
+class AnasheedPlaylist extends DataClass
+    implements Insertable<AnasheedPlaylist> {
+  final int id;
+  final String name;
+  final DateTime createdAt;
+  final int sortOrder;
+  const AnasheedPlaylist({
+    required this.id,
+    required this.name,
+    required this.createdAt,
+    required this.sortOrder,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['name'] = Variable<String>(name);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['sort_order'] = Variable<int>(sortOrder);
+    return map;
+  }
+
+  AnasheedPlaylistsCompanion toCompanion(bool nullToAbsent) {
+    return AnasheedPlaylistsCompanion(
+      id: Value(id),
+      name: Value(name),
+      createdAt: Value(createdAt),
+      sortOrder: Value(sortOrder),
+    );
+  }
+
+  factory AnasheedPlaylist.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return AnasheedPlaylist(
+      id: serializer.fromJson<int>(json['id']),
+      name: serializer.fromJson<String>(json['name']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      sortOrder: serializer.fromJson<int>(json['sortOrder']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'name': serializer.toJson<String>(name),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'sortOrder': serializer.toJson<int>(sortOrder),
+    };
+  }
+
+  AnasheedPlaylist copyWith({
+    int? id,
+    String? name,
+    DateTime? createdAt,
+    int? sortOrder,
+  }) => AnasheedPlaylist(
+    id: id ?? this.id,
+    name: name ?? this.name,
+    createdAt: createdAt ?? this.createdAt,
+    sortOrder: sortOrder ?? this.sortOrder,
+  );
+  AnasheedPlaylist copyWithCompanion(AnasheedPlaylistsCompanion data) {
+    return AnasheedPlaylist(
+      id: data.id.present ? data.id.value : this.id,
+      name: data.name.present ? data.name.value : this.name,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      sortOrder: data.sortOrder.present ? data.sortOrder.value : this.sortOrder,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AnasheedPlaylist(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('sortOrder: $sortOrder')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, name, createdAt, sortOrder);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is AnasheedPlaylist &&
+          other.id == this.id &&
+          other.name == this.name &&
+          other.createdAt == this.createdAt &&
+          other.sortOrder == this.sortOrder);
+}
+
+class AnasheedPlaylistsCompanion extends UpdateCompanion<AnasheedPlaylist> {
+  final Value<int> id;
+  final Value<String> name;
+  final Value<DateTime> createdAt;
+  final Value<int> sortOrder;
+  const AnasheedPlaylistsCompanion({
+    this.id = const Value.absent(),
+    this.name = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.sortOrder = const Value.absent(),
+  });
+  AnasheedPlaylistsCompanion.insert({
+    this.id = const Value.absent(),
+    required String name,
+    required DateTime createdAt,
+    required int sortOrder,
+  }) : name = Value(name),
+       createdAt = Value(createdAt),
+       sortOrder = Value(sortOrder);
+  static Insertable<AnasheedPlaylist> custom({
+    Expression<int>? id,
+    Expression<String>? name,
+    Expression<DateTime>? createdAt,
+    Expression<int>? sortOrder,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (createdAt != null) 'created_at': createdAt,
+      if (sortOrder != null) 'sort_order': sortOrder,
+    });
+  }
+
+  AnasheedPlaylistsCompanion copyWith({
+    Value<int>? id,
+    Value<String>? name,
+    Value<DateTime>? createdAt,
+    Value<int>? sortOrder,
+  }) {
+    return AnasheedPlaylistsCompanion(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      createdAt: createdAt ?? this.createdAt,
+      sortOrder: sortOrder ?? this.sortOrder,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (sortOrder.present) {
+      map['sort_order'] = Variable<int>(sortOrder.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AnasheedPlaylistsCompanion(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('sortOrder: $sortOrder')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $AnasheedPlaylistTracksTable extends AnasheedPlaylistTracks
+    with TableInfo<$AnasheedPlaylistTracksTable, AnasheedPlaylistTrack> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $AnasheedPlaylistTracksTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _playlistIdMeta = const VerificationMeta(
+    'playlistId',
+  );
+  @override
+  late final GeneratedColumn<int> playlistId = GeneratedColumn<int>(
+    'playlist_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES anasheed_playlists (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _positionMeta = const VerificationMeta(
+    'position',
+  );
+  @override
+  late final GeneratedColumn<int> position = GeneratedColumn<int>(
+    'position',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _trackIdMeta = const VerificationMeta(
+    'trackId',
+  );
+  @override
+  late final GeneratedColumn<String> trackId = GeneratedColumn<String>(
+    'track_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+    'title',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _creatorMeta = const VerificationMeta(
+    'creator',
+  );
+  @override
+  late final GeneratedColumn<String> creator = GeneratedColumn<String>(
+    'creator',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _licenceMeta = const VerificationMeta(
+    'licence',
+  );
+  @override
+  late final GeneratedColumn<String> licence = GeneratedColumn<String>(
+    'licence',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _licenceVersionMeta = const VerificationMeta(
+    'licenceVersion',
+  );
+  @override
+  late final GeneratedColumn<String> licenceVersion = GeneratedColumn<String>(
+    'licence_version',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _audioUrlMeta = const VerificationMeta(
+    'audioUrl',
+  );
+  @override
+  late final GeneratedColumn<String> audioUrl = GeneratedColumn<String>(
+    'audio_url',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _landingUrlMeta = const VerificationMeta(
+    'landingUrl',
+  );
+  @override
+  late final GeneratedColumn<String> landingUrl = GeneratedColumn<String>(
+    'landing_url',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sourceMeta = const VerificationMeta('source');
+  @override
+  late final GeneratedColumn<String> source = GeneratedColumn<String>(
+    'source',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _durationMsMeta = const VerificationMeta(
+    'durationMs',
+  );
+  @override
+  late final GeneratedColumn<int> durationMs = GeneratedColumn<int>(
+    'duration_ms',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    playlistId,
+    position,
+    trackId,
+    title,
+    creator,
+    licence,
+    licenceVersion,
+    audioUrl,
+    landingUrl,
+    source,
+    durationMs,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'anasheed_playlist_tracks';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<AnasheedPlaylistTrack> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('playlist_id')) {
+      context.handle(
+        _playlistIdMeta,
+        playlistId.isAcceptableOrUnknown(data['playlist_id']!, _playlistIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_playlistIdMeta);
+    }
+    if (data.containsKey('position')) {
+      context.handle(
+        _positionMeta,
+        position.isAcceptableOrUnknown(data['position']!, _positionMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_positionMeta);
+    }
+    if (data.containsKey('track_id')) {
+      context.handle(
+        _trackIdMeta,
+        trackId.isAcceptableOrUnknown(data['track_id']!, _trackIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_trackIdMeta);
+    }
+    if (data.containsKey('title')) {
+      context.handle(
+        _titleMeta,
+        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_titleMeta);
+    }
+    if (data.containsKey('creator')) {
+      context.handle(
+        _creatorMeta,
+        creator.isAcceptableOrUnknown(data['creator']!, _creatorMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_creatorMeta);
+    }
+    if (data.containsKey('licence')) {
+      context.handle(
+        _licenceMeta,
+        licence.isAcceptableOrUnknown(data['licence']!, _licenceMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_licenceMeta);
+    }
+    if (data.containsKey('licence_version')) {
+      context.handle(
+        _licenceVersionMeta,
+        licenceVersion.isAcceptableOrUnknown(
+          data['licence_version']!,
+          _licenceVersionMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_licenceVersionMeta);
+    }
+    if (data.containsKey('audio_url')) {
+      context.handle(
+        _audioUrlMeta,
+        audioUrl.isAcceptableOrUnknown(data['audio_url']!, _audioUrlMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_audioUrlMeta);
+    }
+    if (data.containsKey('landing_url')) {
+      context.handle(
+        _landingUrlMeta,
+        landingUrl.isAcceptableOrUnknown(data['landing_url']!, _landingUrlMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_landingUrlMeta);
+    }
+    if (data.containsKey('source')) {
+      context.handle(
+        _sourceMeta,
+        source.isAcceptableOrUnknown(data['source']!, _sourceMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_sourceMeta);
+    }
+    if (data.containsKey('duration_ms')) {
+      context.handle(
+        _durationMsMeta,
+        durationMs.isAcceptableOrUnknown(data['duration_ms']!, _durationMsMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  AnasheedPlaylistTrack map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return AnasheedPlaylistTrack(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      playlistId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}playlist_id'],
+      )!,
+      position: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}position'],
+      )!,
+      trackId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}track_id'],
+      )!,
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      )!,
+      creator: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}creator'],
+      )!,
+      licence: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}licence'],
+      )!,
+      licenceVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}licence_version'],
+      )!,
+      audioUrl: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}audio_url'],
+      )!,
+      landingUrl: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}landing_url'],
+      )!,
+      source: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}source'],
+      )!,
+      durationMs: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}duration_ms'],
+      )!,
+    );
+  }
+
+  @override
+  $AnasheedPlaylistTracksTable createAlias(String alias) {
+    return $AnasheedPlaylistTracksTable(attachedDatabase, alias);
+  }
+}
+
+class AnasheedPlaylistTrack extends DataClass
+    implements Insertable<AnasheedPlaylistTrack> {
+  final int id;
+  final int playlistId;
+  final int position;
+  final String trackId;
+  final String title;
+  final String creator;
+  final String licence;
+  final String licenceVersion;
+  final String audioUrl;
+  final String landingUrl;
+  final String source;
+  final int durationMs;
+  const AnasheedPlaylistTrack({
+    required this.id,
+    required this.playlistId,
+    required this.position,
+    required this.trackId,
+    required this.title,
+    required this.creator,
+    required this.licence,
+    required this.licenceVersion,
+    required this.audioUrl,
+    required this.landingUrl,
+    required this.source,
+    required this.durationMs,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['playlist_id'] = Variable<int>(playlistId);
+    map['position'] = Variable<int>(position);
+    map['track_id'] = Variable<String>(trackId);
+    map['title'] = Variable<String>(title);
+    map['creator'] = Variable<String>(creator);
+    map['licence'] = Variable<String>(licence);
+    map['licence_version'] = Variable<String>(licenceVersion);
+    map['audio_url'] = Variable<String>(audioUrl);
+    map['landing_url'] = Variable<String>(landingUrl);
+    map['source'] = Variable<String>(source);
+    map['duration_ms'] = Variable<int>(durationMs);
+    return map;
+  }
+
+  AnasheedPlaylistTracksCompanion toCompanion(bool nullToAbsent) {
+    return AnasheedPlaylistTracksCompanion(
+      id: Value(id),
+      playlistId: Value(playlistId),
+      position: Value(position),
+      trackId: Value(trackId),
+      title: Value(title),
+      creator: Value(creator),
+      licence: Value(licence),
+      licenceVersion: Value(licenceVersion),
+      audioUrl: Value(audioUrl),
+      landingUrl: Value(landingUrl),
+      source: Value(source),
+      durationMs: Value(durationMs),
+    );
+  }
+
+  factory AnasheedPlaylistTrack.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return AnasheedPlaylistTrack(
+      id: serializer.fromJson<int>(json['id']),
+      playlistId: serializer.fromJson<int>(json['playlistId']),
+      position: serializer.fromJson<int>(json['position']),
+      trackId: serializer.fromJson<String>(json['trackId']),
+      title: serializer.fromJson<String>(json['title']),
+      creator: serializer.fromJson<String>(json['creator']),
+      licence: serializer.fromJson<String>(json['licence']),
+      licenceVersion: serializer.fromJson<String>(json['licenceVersion']),
+      audioUrl: serializer.fromJson<String>(json['audioUrl']),
+      landingUrl: serializer.fromJson<String>(json['landingUrl']),
+      source: serializer.fromJson<String>(json['source']),
+      durationMs: serializer.fromJson<int>(json['durationMs']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'playlistId': serializer.toJson<int>(playlistId),
+      'position': serializer.toJson<int>(position),
+      'trackId': serializer.toJson<String>(trackId),
+      'title': serializer.toJson<String>(title),
+      'creator': serializer.toJson<String>(creator),
+      'licence': serializer.toJson<String>(licence),
+      'licenceVersion': serializer.toJson<String>(licenceVersion),
+      'audioUrl': serializer.toJson<String>(audioUrl),
+      'landingUrl': serializer.toJson<String>(landingUrl),
+      'source': serializer.toJson<String>(source),
+      'durationMs': serializer.toJson<int>(durationMs),
+    };
+  }
+
+  AnasheedPlaylistTrack copyWith({
+    int? id,
+    int? playlistId,
+    int? position,
+    String? trackId,
+    String? title,
+    String? creator,
+    String? licence,
+    String? licenceVersion,
+    String? audioUrl,
+    String? landingUrl,
+    String? source,
+    int? durationMs,
+  }) => AnasheedPlaylistTrack(
+    id: id ?? this.id,
+    playlistId: playlistId ?? this.playlistId,
+    position: position ?? this.position,
+    trackId: trackId ?? this.trackId,
+    title: title ?? this.title,
+    creator: creator ?? this.creator,
+    licence: licence ?? this.licence,
+    licenceVersion: licenceVersion ?? this.licenceVersion,
+    audioUrl: audioUrl ?? this.audioUrl,
+    landingUrl: landingUrl ?? this.landingUrl,
+    source: source ?? this.source,
+    durationMs: durationMs ?? this.durationMs,
+  );
+  AnasheedPlaylistTrack copyWithCompanion(
+    AnasheedPlaylistTracksCompanion data,
+  ) {
+    return AnasheedPlaylistTrack(
+      id: data.id.present ? data.id.value : this.id,
+      playlistId: data.playlistId.present
+          ? data.playlistId.value
+          : this.playlistId,
+      position: data.position.present ? data.position.value : this.position,
+      trackId: data.trackId.present ? data.trackId.value : this.trackId,
+      title: data.title.present ? data.title.value : this.title,
+      creator: data.creator.present ? data.creator.value : this.creator,
+      licence: data.licence.present ? data.licence.value : this.licence,
+      licenceVersion: data.licenceVersion.present
+          ? data.licenceVersion.value
+          : this.licenceVersion,
+      audioUrl: data.audioUrl.present ? data.audioUrl.value : this.audioUrl,
+      landingUrl: data.landingUrl.present
+          ? data.landingUrl.value
+          : this.landingUrl,
+      source: data.source.present ? data.source.value : this.source,
+      durationMs: data.durationMs.present
+          ? data.durationMs.value
+          : this.durationMs,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AnasheedPlaylistTrack(')
+          ..write('id: $id, ')
+          ..write('playlistId: $playlistId, ')
+          ..write('position: $position, ')
+          ..write('trackId: $trackId, ')
+          ..write('title: $title, ')
+          ..write('creator: $creator, ')
+          ..write('licence: $licence, ')
+          ..write('licenceVersion: $licenceVersion, ')
+          ..write('audioUrl: $audioUrl, ')
+          ..write('landingUrl: $landingUrl, ')
+          ..write('source: $source, ')
+          ..write('durationMs: $durationMs')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    playlistId,
+    position,
+    trackId,
+    title,
+    creator,
+    licence,
+    licenceVersion,
+    audioUrl,
+    landingUrl,
+    source,
+    durationMs,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is AnasheedPlaylistTrack &&
+          other.id == this.id &&
+          other.playlistId == this.playlistId &&
+          other.position == this.position &&
+          other.trackId == this.trackId &&
+          other.title == this.title &&
+          other.creator == this.creator &&
+          other.licence == this.licence &&
+          other.licenceVersion == this.licenceVersion &&
+          other.audioUrl == this.audioUrl &&
+          other.landingUrl == this.landingUrl &&
+          other.source == this.source &&
+          other.durationMs == this.durationMs);
+}
+
+class AnasheedPlaylistTracksCompanion
+    extends UpdateCompanion<AnasheedPlaylistTrack> {
+  final Value<int> id;
+  final Value<int> playlistId;
+  final Value<int> position;
+  final Value<String> trackId;
+  final Value<String> title;
+  final Value<String> creator;
+  final Value<String> licence;
+  final Value<String> licenceVersion;
+  final Value<String> audioUrl;
+  final Value<String> landingUrl;
+  final Value<String> source;
+  final Value<int> durationMs;
+  const AnasheedPlaylistTracksCompanion({
+    this.id = const Value.absent(),
+    this.playlistId = const Value.absent(),
+    this.position = const Value.absent(),
+    this.trackId = const Value.absent(),
+    this.title = const Value.absent(),
+    this.creator = const Value.absent(),
+    this.licence = const Value.absent(),
+    this.licenceVersion = const Value.absent(),
+    this.audioUrl = const Value.absent(),
+    this.landingUrl = const Value.absent(),
+    this.source = const Value.absent(),
+    this.durationMs = const Value.absent(),
+  });
+  AnasheedPlaylistTracksCompanion.insert({
+    this.id = const Value.absent(),
+    required int playlistId,
+    required int position,
+    required String trackId,
+    required String title,
+    required String creator,
+    required String licence,
+    required String licenceVersion,
+    required String audioUrl,
+    required String landingUrl,
+    required String source,
+    this.durationMs = const Value.absent(),
+  }) : playlistId = Value(playlistId),
+       position = Value(position),
+       trackId = Value(trackId),
+       title = Value(title),
+       creator = Value(creator),
+       licence = Value(licence),
+       licenceVersion = Value(licenceVersion),
+       audioUrl = Value(audioUrl),
+       landingUrl = Value(landingUrl),
+       source = Value(source);
+  static Insertable<AnasheedPlaylistTrack> custom({
+    Expression<int>? id,
+    Expression<int>? playlistId,
+    Expression<int>? position,
+    Expression<String>? trackId,
+    Expression<String>? title,
+    Expression<String>? creator,
+    Expression<String>? licence,
+    Expression<String>? licenceVersion,
+    Expression<String>? audioUrl,
+    Expression<String>? landingUrl,
+    Expression<String>? source,
+    Expression<int>? durationMs,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (playlistId != null) 'playlist_id': playlistId,
+      if (position != null) 'position': position,
+      if (trackId != null) 'track_id': trackId,
+      if (title != null) 'title': title,
+      if (creator != null) 'creator': creator,
+      if (licence != null) 'licence': licence,
+      if (licenceVersion != null) 'licence_version': licenceVersion,
+      if (audioUrl != null) 'audio_url': audioUrl,
+      if (landingUrl != null) 'landing_url': landingUrl,
+      if (source != null) 'source': source,
+      if (durationMs != null) 'duration_ms': durationMs,
+    });
+  }
+
+  AnasheedPlaylistTracksCompanion copyWith({
+    Value<int>? id,
+    Value<int>? playlistId,
+    Value<int>? position,
+    Value<String>? trackId,
+    Value<String>? title,
+    Value<String>? creator,
+    Value<String>? licence,
+    Value<String>? licenceVersion,
+    Value<String>? audioUrl,
+    Value<String>? landingUrl,
+    Value<String>? source,
+    Value<int>? durationMs,
+  }) {
+    return AnasheedPlaylistTracksCompanion(
+      id: id ?? this.id,
+      playlistId: playlistId ?? this.playlistId,
+      position: position ?? this.position,
+      trackId: trackId ?? this.trackId,
+      title: title ?? this.title,
+      creator: creator ?? this.creator,
+      licence: licence ?? this.licence,
+      licenceVersion: licenceVersion ?? this.licenceVersion,
+      audioUrl: audioUrl ?? this.audioUrl,
+      landingUrl: landingUrl ?? this.landingUrl,
+      source: source ?? this.source,
+      durationMs: durationMs ?? this.durationMs,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (playlistId.present) {
+      map['playlist_id'] = Variable<int>(playlistId.value);
+    }
+    if (position.present) {
+      map['position'] = Variable<int>(position.value);
+    }
+    if (trackId.present) {
+      map['track_id'] = Variable<String>(trackId.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (creator.present) {
+      map['creator'] = Variable<String>(creator.value);
+    }
+    if (licence.present) {
+      map['licence'] = Variable<String>(licence.value);
+    }
+    if (licenceVersion.present) {
+      map['licence_version'] = Variable<String>(licenceVersion.value);
+    }
+    if (audioUrl.present) {
+      map['audio_url'] = Variable<String>(audioUrl.value);
+    }
+    if (landingUrl.present) {
+      map['landing_url'] = Variable<String>(landingUrl.value);
+    }
+    if (source.present) {
+      map['source'] = Variable<String>(source.value);
+    }
+    if (durationMs.present) {
+      map['duration_ms'] = Variable<int>(durationMs.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AnasheedPlaylistTracksCompanion(')
+          ..write('id: $id, ')
+          ..write('playlistId: $playlistId, ')
+          ..write('position: $position, ')
+          ..write('trackId: $trackId, ')
+          ..write('title: $title, ')
+          ..write('creator: $creator, ')
+          ..write('licence: $licence, ')
+          ..write('licenceVersion: $licenceVersion, ')
+          ..write('audioUrl: $audioUrl, ')
+          ..write('landingUrl: $landingUrl, ')
+          ..write('source: $source, ')
+          ..write('durationMs: $durationMs')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -3927,6 +4932,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $AdhkarProgressTable adhkarProgress = $AdhkarProgressTable(this);
   late final $AdhkarLogsTable adhkarLogs = $AdhkarLogsTable(this);
   late final $PrayerLogsTable prayerLogs = $PrayerLogsTable(this);
+  late final $AnasheedPlaylistsTable anasheedPlaylists =
+      $AnasheedPlaylistsTable(this);
+  late final $AnasheedPlaylistTracksTable anasheedPlaylistTracks =
+      $AnasheedPlaylistTracksTable(this);
   late final Index ayahsJuz = Index(
     'ayahs_juz',
     'CREATE INDEX ayahs_juz ON ayahs (juz)',
@@ -3947,6 +4956,14 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     'adhkar_logs_streak',
     'CREATE INDEX adhkar_logs_streak ON adhkar_logs (streak_key, local_date)',
   );
+  late final Index anasheedTracksPlaylist = Index(
+    'anasheed_tracks_playlist',
+    'CREATE INDEX anasheed_tracks_playlist ON anasheed_playlist_tracks (playlist_id)',
+  );
+  late final Index anasheedTracksUnique = Index(
+    'anasheed_tracks_unique',
+    'CREATE UNIQUE INDEX anasheed_tracks_unique ON anasheed_playlist_tracks (playlist_id, track_id)',
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -3964,12 +4981,28 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     adhkarProgress,
     adhkarLogs,
     prayerLogs,
+    anasheedPlaylists,
+    anasheedPlaylistTracks,
     ayahsJuz,
     ayahsPage,
     adhkarItemsCategory,
     bookmarksAyah,
     adhkarLogsStreak,
+    anasheedTracksPlaylist,
+    anasheedTracksUnique,
   ];
+  @override
+  StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'anasheed_playlists',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [
+        TableUpdate('anasheed_playlist_tracks', kind: UpdateKind.delete),
+      ],
+    ),
+  ]);
 }
 
 typedef $$SurahsTableCreateCompanionBuilder = SurahsCompanion Function({
@@ -7084,6 +8117,784 @@ typedef $$PrayerLogsTableProcessedTableManager =
       PrayerLog,
       PrefetchHooks Function()
     >;
+typedef $$AnasheedPlaylistsTableCreateCompanionBuilder =
+    AnasheedPlaylistsCompanion Function({
+      Value<int> id,
+      required String name,
+      required DateTime createdAt,
+      required int sortOrder,
+    });
+typedef $$AnasheedPlaylistsTableUpdateCompanionBuilder =
+    AnasheedPlaylistsCompanion Function({
+      Value<int> id,
+      Value<String> name,
+      Value<DateTime> createdAt,
+      Value<int> sortOrder,
+    });
+
+final class $$AnasheedPlaylistsTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $AnasheedPlaylistsTable,
+          AnasheedPlaylist
+        > {
+  $$AnasheedPlaylistsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static MultiTypedResultKey<
+    $AnasheedPlaylistTracksTable,
+    List<AnasheedPlaylistTrack>
+  >
+  _anasheedPlaylistTracksRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.anasheedPlaylistTracks,
+        aliasName:
+            'anasheed_playlists__id__anasheed_playlist_tracks__playlist_id',
+      );
+
+  $$AnasheedPlaylistTracksTableProcessedTableManager
+  get anasheedPlaylistTracksRefs {
+    final manager = $$AnasheedPlaylistTracksTableTableManager(
+      $_db,
+      $_db.anasheedPlaylistTracks,
+    ).filter((f) => f.playlistId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _anasheedPlaylistTracksRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$AnasheedPlaylistsTableFilterComposer
+    extends Composer<_$AppDatabase, $AnasheedPlaylistsTable> {
+  $$AnasheedPlaylistsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get sortOrder => $composableBuilder(
+    column: $table.sortOrder,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  Expression<bool> anasheedPlaylistTracksRefs(
+    Expression<bool> Function($$AnasheedPlaylistTracksTableFilterComposer f) f,
+  ) {
+    final $$AnasheedPlaylistTracksTableFilterComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.anasheedPlaylistTracks,
+          getReferencedColumn: (t) => t.playlistId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$AnasheedPlaylistTracksTableFilterComposer(
+                $db: $db,
+                $table: $db.anasheedPlaylistTracks,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+}
+
+class $$AnasheedPlaylistsTableOrderingComposer
+    extends Composer<_$AppDatabase, $AnasheedPlaylistsTable> {
+  $$AnasheedPlaylistsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get sortOrder => $composableBuilder(
+    column: $table.sortOrder,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$AnasheedPlaylistsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $AnasheedPlaylistsTable> {
+  $$AnasheedPlaylistsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<int> get sortOrder =>
+      $composableBuilder(column: $table.sortOrder, builder: (column) => column);
+
+  Expression<T> anasheedPlaylistTracksRefs<T extends Object>(
+    Expression<T> Function($$AnasheedPlaylistTracksTableAnnotationComposer a) f,
+  ) {
+    final $$AnasheedPlaylistTracksTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.anasheedPlaylistTracks,
+          getReferencedColumn: (t) => t.playlistId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$AnasheedPlaylistTracksTableAnnotationComposer(
+                $db: $db,
+                $table: $db.anasheedPlaylistTracks,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+}
+
+class $$AnasheedPlaylistsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $AnasheedPlaylistsTable,
+          AnasheedPlaylist,
+          $$AnasheedPlaylistsTableFilterComposer,
+          $$AnasheedPlaylistsTableOrderingComposer,
+          $$AnasheedPlaylistsTableAnnotationComposer,
+          $$AnasheedPlaylistsTableCreateCompanionBuilder,
+          $$AnasheedPlaylistsTableUpdateCompanionBuilder,
+          (AnasheedPlaylist, $$AnasheedPlaylistsTableReferences),
+          AnasheedPlaylist,
+          PrefetchHooks Function({bool anasheedPlaylistTracksRefs})
+        > {
+  $$AnasheedPlaylistsTableTableManager(
+    _$AppDatabase db,
+    $AnasheedPlaylistsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$AnasheedPlaylistsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$AnasheedPlaylistsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$AnasheedPlaylistsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<int> sortOrder = const Value.absent(),
+              }) => AnasheedPlaylistsCompanion(
+                id: id,
+                name: name,
+                createdAt: createdAt,
+                sortOrder: sortOrder,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String name,
+                required DateTime createdAt,
+                required int sortOrder,
+              }) => AnasheedPlaylistsCompanion.insert(
+                id: id,
+                name: name,
+                createdAt: createdAt,
+                sortOrder: sortOrder,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$AnasheedPlaylistsTable, AnasheedPlaylist>(table),
+                  $$AnasheedPlaylistsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({anasheedPlaylistTracksRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [
+                if (anasheedPlaylistTracksRefs) db.anasheedPlaylistTracks,
+              ],
+              addJoins: null,
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (anasheedPlaylistTracksRefs)
+                    await $_getPrefetchedDataByColumns<
+                      AnasheedPlaylist,
+                      $AnasheedPlaylistsTable,
+                      AnasheedPlaylistTrack,
+                      $AnasheedPlaylistTracksTable
+                    >(
+                      currentTable: table,
+                      referencedTable: $$AnasheedPlaylistsTableReferences
+                          ._anasheedPlaylistTracksRefsTable(db),
+                      managerFromTypedResult: (p0) =>
+                          $$AnasheedPlaylistsTableReferences(
+                            db,
+                            table,
+                            p0,
+                          ).anasheedPlaylistTracksRefs,
+                      currentColumn: 'id',
+                      referencedColumn: 'playlist_id',
+                      typedResults: items,
+                    ),
+                ];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$AnasheedPlaylistsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $AnasheedPlaylistsTable,
+      AnasheedPlaylist,
+      $$AnasheedPlaylistsTableFilterComposer,
+      $$AnasheedPlaylistsTableOrderingComposer,
+      $$AnasheedPlaylistsTableAnnotationComposer,
+      $$AnasheedPlaylistsTableCreateCompanionBuilder,
+      $$AnasheedPlaylistsTableUpdateCompanionBuilder,
+      (AnasheedPlaylist, $$AnasheedPlaylistsTableReferences),
+      AnasheedPlaylist,
+      PrefetchHooks Function({bool anasheedPlaylistTracksRefs})
+    >;
+typedef $$AnasheedPlaylistTracksTableCreateCompanionBuilder =
+    AnasheedPlaylistTracksCompanion Function({
+      Value<int> id,
+      required int playlistId,
+      required int position,
+      required String trackId,
+      required String title,
+      required String creator,
+      required String licence,
+      required String licenceVersion,
+      required String audioUrl,
+      required String landingUrl,
+      required String source,
+      Value<int> durationMs,
+    });
+typedef $$AnasheedPlaylistTracksTableUpdateCompanionBuilder =
+    AnasheedPlaylistTracksCompanion Function({
+      Value<int> id,
+      Value<int> playlistId,
+      Value<int> position,
+      Value<String> trackId,
+      Value<String> title,
+      Value<String> creator,
+      Value<String> licence,
+      Value<String> licenceVersion,
+      Value<String> audioUrl,
+      Value<String> landingUrl,
+      Value<String> source,
+      Value<int> durationMs,
+    });
+
+final class $$AnasheedPlaylistTracksTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $AnasheedPlaylistTracksTable,
+          AnasheedPlaylistTrack
+        > {
+  $$AnasheedPlaylistTracksTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $AnasheedPlaylistsTable _playlistIdTable(_$AppDatabase db) =>
+      db.anasheedPlaylists.createAlias(
+        'anasheed_playlist_tracks__playlist_id__anasheed_playlists__id',
+      );
+
+  $$AnasheedPlaylistsTableProcessedTableManager get playlistId {
+    final $_column = $_itemColumn<int>('playlist_id')!;
+
+    final manager = $$AnasheedPlaylistsTableTableManager(
+      $_db,
+      $_db.anasheedPlaylists,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_playlistIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$AnasheedPlaylistTracksTableFilterComposer
+    extends Composer<_$AppDatabase, $AnasheedPlaylistTracksTable> {
+  $$AnasheedPlaylistTracksTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get position => $composableBuilder(
+    column: $table.position,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get trackId => $composableBuilder(
+    column: $table.trackId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get creator => $composableBuilder(
+    column: $table.creator,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get licence => $composableBuilder(
+    column: $table.licence,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get licenceVersion => $composableBuilder(
+    column: $table.licenceVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get audioUrl => $composableBuilder(
+    column: $table.audioUrl,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get landingUrl => $composableBuilder(
+    column: $table.landingUrl,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get source => $composableBuilder(
+    column: $table.source,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get durationMs => $composableBuilder(
+    column: $table.durationMs,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$AnasheedPlaylistsTableFilterComposer get playlistId {
+    final $$AnasheedPlaylistsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.playlistId,
+      referencedTable: $db.anasheedPlaylists,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AnasheedPlaylistsTableFilterComposer(
+            $db: $db,
+            $table: $db.anasheedPlaylists,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$AnasheedPlaylistTracksTableOrderingComposer
+    extends Composer<_$AppDatabase, $AnasheedPlaylistTracksTable> {
+  $$AnasheedPlaylistTracksTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get position => $composableBuilder(
+    column: $table.position,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get trackId => $composableBuilder(
+    column: $table.trackId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get creator => $composableBuilder(
+    column: $table.creator,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get licence => $composableBuilder(
+    column: $table.licence,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get licenceVersion => $composableBuilder(
+    column: $table.licenceVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get audioUrl => $composableBuilder(
+    column: $table.audioUrl,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get landingUrl => $composableBuilder(
+    column: $table.landingUrl,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get source => $composableBuilder(
+    column: $table.source,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get durationMs => $composableBuilder(
+    column: $table.durationMs,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$AnasheedPlaylistsTableOrderingComposer get playlistId {
+    final $$AnasheedPlaylistsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.playlistId,
+      referencedTable: $db.anasheedPlaylists,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AnasheedPlaylistsTableOrderingComposer(
+            $db: $db,
+            $table: $db.anasheedPlaylists,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$AnasheedPlaylistTracksTableAnnotationComposer
+    extends Composer<_$AppDatabase, $AnasheedPlaylistTracksTable> {
+  $$AnasheedPlaylistTracksTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get position =>
+      $composableBuilder(column: $table.position, builder: (column) => column);
+
+  GeneratedColumn<String> get trackId =>
+      $composableBuilder(column: $table.trackId, builder: (column) => column);
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<String> get creator =>
+      $composableBuilder(column: $table.creator, builder: (column) => column);
+
+  GeneratedColumn<String> get licence =>
+      $composableBuilder(column: $table.licence, builder: (column) => column);
+
+  GeneratedColumn<String> get licenceVersion => $composableBuilder(
+    column: $table.licenceVersion,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get audioUrl =>
+      $composableBuilder(column: $table.audioUrl, builder: (column) => column);
+
+  GeneratedColumn<String> get landingUrl => $composableBuilder(
+    column: $table.landingUrl,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get source =>
+      $composableBuilder(column: $table.source, builder: (column) => column);
+
+  GeneratedColumn<int> get durationMs => $composableBuilder(
+    column: $table.durationMs,
+    builder: (column) => column,
+  );
+
+  $$AnasheedPlaylistsTableAnnotationComposer get playlistId {
+    final $$AnasheedPlaylistsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.playlistId,
+          referencedTable: $db.anasheedPlaylists,
+          getReferencedColumn: (t) => t.id,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$AnasheedPlaylistsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.anasheedPlaylists,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return composer;
+  }
+}
+
+class $$AnasheedPlaylistTracksTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $AnasheedPlaylistTracksTable,
+          AnasheedPlaylistTrack,
+          $$AnasheedPlaylistTracksTableFilterComposer,
+          $$AnasheedPlaylistTracksTableOrderingComposer,
+          $$AnasheedPlaylistTracksTableAnnotationComposer,
+          $$AnasheedPlaylistTracksTableCreateCompanionBuilder,
+          $$AnasheedPlaylistTracksTableUpdateCompanionBuilder,
+          (AnasheedPlaylistTrack, $$AnasheedPlaylistTracksTableReferences),
+          AnasheedPlaylistTrack,
+          PrefetchHooks Function({bool playlistId})
+        > {
+  $$AnasheedPlaylistTracksTableTableManager(
+    _$AppDatabase db,
+    $AnasheedPlaylistTracksTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$AnasheedPlaylistTracksTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$AnasheedPlaylistTracksTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$AnasheedPlaylistTracksTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> playlistId = const Value.absent(),
+                Value<int> position = const Value.absent(),
+                Value<String> trackId = const Value.absent(),
+                Value<String> title = const Value.absent(),
+                Value<String> creator = const Value.absent(),
+                Value<String> licence = const Value.absent(),
+                Value<String> licenceVersion = const Value.absent(),
+                Value<String> audioUrl = const Value.absent(),
+                Value<String> landingUrl = const Value.absent(),
+                Value<String> source = const Value.absent(),
+                Value<int> durationMs = const Value.absent(),
+              }) => AnasheedPlaylistTracksCompanion(
+                id: id,
+                playlistId: playlistId,
+                position: position,
+                trackId: trackId,
+                title: title,
+                creator: creator,
+                licence: licence,
+                licenceVersion: licenceVersion,
+                audioUrl: audioUrl,
+                landingUrl: landingUrl,
+                source: source,
+                durationMs: durationMs,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required int playlistId,
+                required int position,
+                required String trackId,
+                required String title,
+                required String creator,
+                required String licence,
+                required String licenceVersion,
+                required String audioUrl,
+                required String landingUrl,
+                required String source,
+                Value<int> durationMs = const Value.absent(),
+              }) => AnasheedPlaylistTracksCompanion.insert(
+                id: id,
+                playlistId: playlistId,
+                position: position,
+                trackId: trackId,
+                title: title,
+                creator: creator,
+                licence: licence,
+                licenceVersion: licenceVersion,
+                audioUrl: audioUrl,
+                landingUrl: landingUrl,
+                source: source,
+                durationMs: durationMs,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<
+                    $AnasheedPlaylistTracksTable,
+                    AnasheedPlaylistTrack
+                  >(table),
+                  $$AnasheedPlaylistTracksTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({playlistId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (playlistId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.playlistId,
+                        referencedTable: $$AnasheedPlaylistTracksTableReferences
+                            ._playlistIdTable(db),
+                        referencedColumn:
+                            $$AnasheedPlaylistTracksTableReferences
+                                ._playlistIdTable(db)
+                                .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$AnasheedPlaylistTracksTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $AnasheedPlaylistTracksTable,
+      AnasheedPlaylistTrack,
+      $$AnasheedPlaylistTracksTableFilterComposer,
+      $$AnasheedPlaylistTracksTableOrderingComposer,
+      $$AnasheedPlaylistTracksTableAnnotationComposer,
+      $$AnasheedPlaylistTracksTableCreateCompanionBuilder,
+      $$AnasheedPlaylistTracksTableUpdateCompanionBuilder,
+      (AnasheedPlaylistTrack, $$AnasheedPlaylistTracksTableReferences),
+      AnasheedPlaylistTrack,
+      PrefetchHooks Function({bool playlistId})
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -7111,4 +8922,11 @@ class $AppDatabaseManager {
       $$AdhkarLogsTableTableManager(_db, _db.adhkarLogs);
   $$PrayerLogsTableTableManager get prayerLogs =>
       $$PrayerLogsTableTableManager(_db, _db.prayerLogs);
+  $$AnasheedPlaylistsTableTableManager get anasheedPlaylists =>
+      $$AnasheedPlaylistsTableTableManager(_db, _db.anasheedPlaylists);
+  $$AnasheedPlaylistTracksTableTableManager get anasheedPlaylistTracks =>
+      $$AnasheedPlaylistTracksTableTableManager(
+        _db,
+        _db.anasheedPlaylistTracks,
+      );
 }

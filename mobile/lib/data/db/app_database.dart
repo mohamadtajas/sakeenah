@@ -96,6 +96,8 @@ class AdhkarItems extends Table {
     AdhkarProgress,
     AdhkarLogs,
     PrayerLogs,
+    AnasheedPlaylists,
+    AnasheedPlaylistTracks,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -110,7 +112,7 @@ class AppDatabase extends _$AppDatabase {
   }
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -168,6 +170,13 @@ class AppDatabase extends _$AppDatabase {
             "UPDATE adhkar_progress "
             "SET local_date = date(updated_at, 'unixepoch', 'localtime')",
           );
+        },
+        from4To5: (m, schema) async {
+          // Anasheed playlists are user state, empty on upgrade.
+          await m.createTable(schema.anasheedPlaylists);
+          await m.createTable(schema.anasheedPlaylistTracks);
+          await m.createIndex(schema.anasheedTracksPlaylist);
+          await m.createIndex(schema.anasheedTracksUnique);
         },
       );
 
@@ -239,4 +248,36 @@ class PrayerLogs extends Table {
 
   @override
   Set<Column<Object>> get primaryKey => {date, prayer};
+}
+
+class AnasheedPlaylists extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get name => text()();
+  DateTimeColumn get createdAt => dateTime()();
+  IntColumn get sortOrder => integer()();
+}
+
+@TableIndex(name: 'anasheed_tracks_playlist', columns: {#playlistId})
+@TableIndex(
+  name: 'anasheed_tracks_unique',
+  columns: {#playlistId, #trackId},
+  unique: true,
+)
+class AnasheedPlaylistTracks extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get playlistId => integer().references(
+    AnasheedPlaylists,
+    #id,
+    onDelete: KeyAction.cascade,
+  )();
+  IntColumn get position => integer()();
+  TextColumn get trackId => text()();
+  TextColumn get title => text()();
+  TextColumn get creator => text()();
+  TextColumn get licence => text()();
+  TextColumn get licenceVersion => text()();
+  TextColumn get audioUrl => text()();
+  TextColumn get landingUrl => text()();
+  TextColumn get source => text()();
+  IntColumn get durationMs => integer().withDefault(const Constant(0))();
 }
