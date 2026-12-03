@@ -12,6 +12,9 @@ class AudioReciter {
   final String englishName;
   final String style;
   final int bitrate;
+
+  /// Lower-cased Arabic and English names, for the picker's search field.
+  String get matchText => '${name.toLowerCase()} ${englishName.toLowerCase()}';
 }
 
 class AudioTrack {

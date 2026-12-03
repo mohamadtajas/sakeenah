@@ -464,6 +464,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get audioChooseReciter => 'Choose reciter';
 
   @override
+  String get audioReaderSearchHint => 'Search by reciter name';
+
+  @override
+  String get audioReaderMurattal => 'Murattal';
+
+  @override
+  String get audioReaderMujawwad => 'Mujawwad';
+
+  @override
+  String get audioReaderWarsh => 'Warsh';
+
+  @override
+  String audioReaderCount(int count) {
+    return '$count reciters';
+  }
+
+  @override
   String get audioSearchSurah => 'Search surahs';
 
   @override
@@ -736,6 +753,54 @@ class AppLocalizationsEn extends AppLocalizations {
       'Results from Openverse under open licences.';
 
   @override
+  String get anasheedNewPlaylist => 'New playlist';
+
+  @override
+  String get anasheedPlaylistName => 'Playlist name';
+
+  @override
+  String get anasheedSave => 'Save';
+
+  @override
+  String get anasheedCancel => 'Cancel';
+
+  @override
+  String get anasheedAddToPlaylist => 'Add to playlist';
+
+  @override
+  String get anasheedAdded => 'Added to the playlist.';
+
+  @override
+  String get anasheedPlayAll => 'Play all';
+
+  @override
+  String get anasheedRemove => 'Remove';
+
+  @override
+  String get anasheedRename => 'Rename';
+
+  @override
+  String get anasheedDelete => 'Delete playlist';
+
+  @override
+  String get anasheedDeleteConfirm => 'Delete playlist';
+
+  @override
+  String get anasheedDeleteBody =>
+      'The playlist and its tracks will be removed. This cannot be undone.';
+
+  @override
+  String get anasheedEmptyPlaylist => 'No anasheed in this playlist yet.';
+
+  @override
+  String anasheedTrackCount(int count) {
+    return '$count tracks';
+  }
+
+  @override
+  String get anasheedSourceLink => 'Track source';
+
+  @override
   String get creditsOpenverseName => 'Openverse';
 
   @override
@@ -747,6 +812,19 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get creditsOpenverseNotice =>
       'Anasheed results come from Openverse with each work licence and source shown.';
+
+  @override
+  String get creditsAnasheedName => 'Selected anasheed (Internet Archive)';
+
+  @override
+  String get creditsAnasheedWhat => 'The starter playlist bundled with the app';
+
+  @override
+  String get creditsAnasheedLicense => 'Public Domain Mark 1.0';
+
+  @override
+  String get creditsAnasheedNotice =>
+      'Bundled tracks come from public recordings on Internet Archive: Salman Al-Mulla, Muhannad Al-Sultan & Hani Magbil, Mohammed Al-Osidi, BaylisanGroup and the islamic-nasheeds-compendium-part-3 collection. Each track keeps its licence and source link inside the playlist.';
 
   @override
   String get adhanHealthTitle => 'Notification health';

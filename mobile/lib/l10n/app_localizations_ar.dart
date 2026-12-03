@@ -464,6 +464,23 @@ class AppLocalizationsAr extends AppLocalizations {
   String get audioChooseReciter => 'اختر القارئ';
 
   @override
+  String get audioReaderSearchHint => 'ابحث باسم القارئ';
+
+  @override
+  String get audioReaderMurattal => 'مرتل';
+
+  @override
+  String get audioReaderMujawwad => 'مجوّد';
+
+  @override
+  String get audioReaderWarsh => 'رواية ورش';
+
+  @override
+  String audioReaderCount(int count) {
+    return '$count قارئ';
+  }
+
+  @override
   String get audioSearchSurah => 'ابحث عن سورة';
 
   @override
@@ -733,6 +750,54 @@ class AppLocalizationsAr extends AppLocalizations {
   String get anasheedSourceNote => 'نتائج من Openverse بتراخيص مفتوحة.';
 
   @override
+  String get anasheedNewPlaylist => 'قائمة جديدة';
+
+  @override
+  String get anasheedPlaylistName => 'اسم القائمة';
+
+  @override
+  String get anasheedSave => 'حفظ';
+
+  @override
+  String get anasheedCancel => 'إلغاء';
+
+  @override
+  String get anasheedAddToPlaylist => 'أضف إلى قائمة';
+
+  @override
+  String get anasheedAdded => 'أُضيفت إلى القائمة.';
+
+  @override
+  String get anasheedPlayAll => 'تشغيل الكل';
+
+  @override
+  String get anasheedRemove => 'إزالة';
+
+  @override
+  String get anasheedRename => 'إعادة تسمية';
+
+  @override
+  String get anasheedDelete => 'حذف القائمة';
+
+  @override
+  String get anasheedDeleteConfirm => 'حذف القائمة';
+
+  @override
+  String get anasheedDeleteBody =>
+      'ستُحذف القائمة وكل ما فيها. لا يمكن التراجع.';
+
+  @override
+  String get anasheedEmptyPlaylist => 'لا توجد أناشيد في هذه القائمة بعد.';
+
+  @override
+  String anasheedTrackCount(int count) {
+    return '$count نشيد';
+  }
+
+  @override
+  String get anasheedSourceLink => 'مصدر النشيد';
+
+  @override
   String get creditsOpenverseName => 'Openverse';
 
   @override
@@ -744,6 +809,20 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get creditsOpenverseNotice =>
       'تأتي نتائج الأناشيد من Openverse وتُعرض مع ترخيص كل عمل ومصدره.';
+
+  @override
+  String get creditsAnasheedName => 'الأناشيد المختارة (Internet Archive)';
+
+  @override
+  String get creditsAnasheedWhat =>
+      'قائمة الأناشيد المبدئية المرفقة مع التطبيق';
+
+  @override
+  String get creditsAnasheedLicense => 'Public Domain Mark 1.0';
+
+  @override
+  String get creditsAnasheedNotice =>
+      'الأناشيد المرفقة مأخوذة من تسجيلات عامة على Internet Archive: سلمان الملا، ومهند السلطان وهاني مقبل، ومحمد الوسيدي، وBaylisanGroup، ومجموعة islamic-nasheeds-compendium-part-3. يُعرض ترخيص كل نشيد ومصدره داخل القائمة.';
 
   @override
   String get adhanHealthTitle => 'حالة التنبيهات';

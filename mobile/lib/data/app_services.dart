@@ -14,6 +14,7 @@ import 'repositories/adhan_settings_repository.dart';
 import 'repositories/adhkar_reminder_repository.dart';
 import 'repositories/prayer_log_repository.dart';
 import 'repositories/quran_reader_repository.dart';
+import 'repositories/anasheed_playlist_repository.dart';
 import 'repositories/quran_repository.dart';
 import 'seed/adhkar_seeder.dart';
 import 'seed/quran_seeder.dart';
@@ -103,6 +104,7 @@ class AppServices {
     this.widgets,
     this.downloads,
     this.defaultReciterId,
+    this.anasheedPlaylists,
   );
 
   static const themeKey = 'ui.theme';
@@ -125,6 +127,7 @@ class AppServices {
   final PrayerNotificationService notifications;
   final PrayerWidgetPublisher widgets;
   final AudioDownloadManager downloads;
+  final AnasheedPlaylistRepository anasheedPlaylists;
   String? defaultReciterId;
   PlaybackController? _playback;
 
@@ -191,12 +194,15 @@ class AppServices {
           settings: prayerSettings,
           log: prayerLog,
           bridge: widgetBridge ?? const HomeWidgetBridge(),
+          adhkarPractice: DriftAdhkarPracticeRepository(db),
         ),
         downloads ?? await _defaultDownloads(),
         await SettingsStore.read(db, defaultReciterKey),
+        AnasheedPlaylistRepository(db),
       );
       _current = services;
       services._playback = playback;
+      await services.anasheedPlaylists.ensureSeed();
       return services;
     } catch (_) {
       await db.close();

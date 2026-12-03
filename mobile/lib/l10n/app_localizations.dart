@@ -926,6 +926,36 @@ abstract class AppLocalizations {
   /// **'اختر القارئ'**
   String get audioChooseReciter;
 
+  /// No description provided for @audioReaderSearchHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث باسم القارئ'**
+  String get audioReaderSearchHint;
+
+  /// No description provided for @audioReaderMurattal.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرتل'**
+  String get audioReaderMurattal;
+
+  /// No description provided for @audioReaderMujawwad.
+  ///
+  /// In ar, this message translates to:
+  /// **'مجوّد'**
+  String get audioReaderMujawwad;
+
+  /// No description provided for @audioReaderWarsh.
+  ///
+  /// In ar, this message translates to:
+  /// **'رواية ورش'**
+  String get audioReaderWarsh;
+
+  /// No description provided for @audioReaderCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} قارئ'**
+  String audioReaderCount(int count);
+
   /// No description provided for @audioSearchSurah.
   ///
   /// In ar, this message translates to:
@@ -1424,6 +1454,96 @@ abstract class AppLocalizations {
   /// **'نتائج من Openverse بتراخيص مفتوحة.'**
   String get anasheedSourceNote;
 
+  /// No description provided for @anasheedNewPlaylist.
+  ///
+  /// In ar, this message translates to:
+  /// **'قائمة جديدة'**
+  String get anasheedNewPlaylist;
+
+  /// No description provided for @anasheedPlaylistName.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم القائمة'**
+  String get anasheedPlaylistName;
+
+  /// No description provided for @anasheedSave.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ'**
+  String get anasheedSave;
+
+  /// No description provided for @anasheedCancel.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء'**
+  String get anasheedCancel;
+
+  /// No description provided for @anasheedAddToPlaylist.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف إلى قائمة'**
+  String get anasheedAddToPlaylist;
+
+  /// No description provided for @anasheedAdded.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُضيفت إلى القائمة.'**
+  String get anasheedAdded;
+
+  /// No description provided for @anasheedPlayAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'تشغيل الكل'**
+  String get anasheedPlayAll;
+
+  /// No description provided for @anasheedRemove.
+  ///
+  /// In ar, this message translates to:
+  /// **'إزالة'**
+  String get anasheedRemove;
+
+  /// No description provided for @anasheedRename.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة تسمية'**
+  String get anasheedRename;
+
+  /// No description provided for @anasheedDelete.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف القائمة'**
+  String get anasheedDelete;
+
+  /// No description provided for @anasheedDeleteConfirm.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف القائمة'**
+  String get anasheedDeleteConfirm;
+
+  /// No description provided for @anasheedDeleteBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'ستُحذف القائمة وكل ما فيها. لا يمكن التراجع.'**
+  String get anasheedDeleteBody;
+
+  /// No description provided for @anasheedEmptyPlaylist.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد أناشيد في هذه القائمة بعد.'**
+  String get anasheedEmptyPlaylist;
+
+  /// No description provided for @anasheedTrackCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} نشيد'**
+  String anasheedTrackCount(int count);
+
+  /// No description provided for @anasheedSourceLink.
+  ///
+  /// In ar, this message translates to:
+  /// **'مصدر النشيد'**
+  String get anasheedSourceLink;
+
   /// No description provided for @creditsOpenverseName.
   ///
   /// In ar, this message translates to:
@@ -1447,6 +1567,30 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تأتي نتائج الأناشيد من Openverse وتُعرض مع ترخيص كل عمل ومصدره.'**
   String get creditsOpenverseNotice;
+
+  /// No description provided for @creditsAnasheedName.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأناشيد المختارة (Internet Archive)'**
+  String get creditsAnasheedName;
+
+  /// No description provided for @creditsAnasheedWhat.
+  ///
+  /// In ar, this message translates to:
+  /// **'قائمة الأناشيد المبدئية المرفقة مع التطبيق'**
+  String get creditsAnasheedWhat;
+
+  /// No description provided for @creditsAnasheedLicense.
+  ///
+  /// In ar, this message translates to:
+  /// **'Public Domain Mark 1.0'**
+  String get creditsAnasheedLicense;
+
+  /// No description provided for @creditsAnasheedNotice.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأناشيد المرفقة مأخوذة من تسجيلات عامة على Internet Archive: سلمان الملا، ومهند السلطان وهاني مقبل، ومحمد الوسيدي، وBaylisanGroup، ومجموعة islamic-nasheeds-compendium-part-3. يُعرض ترخيص كل نشيد ومصدره داخل القائمة.'**
+  String get creditsAnasheedNotice;
 
   /// No description provided for @adhanHealthTitle.
   ///

@@ -1,7 +1,7 @@
 name: sakeenah_mobile
 description: "Sakeenah — Quran, prayer times, adhkar and audio."
 publish_to: "none"
-version: 0.6.2+3
+version: 0.6.3+4
 
 environment:
   sdk: ^3.14.0
@@ -57,3 +57,4 @@ flutter:
       fonts:
         - asset: assets/fonts/AmiriQuran-Regular.ttf
           weight: 400
+

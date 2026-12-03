@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.SharedPreferences
 import android.widget.RemoteViews
 import app.sakeenah.mobile.R
+import es.antonborri.home_widget.HomeWidgetPlugin
 import es.antonborri.home_widget.HomeWidgetProvider
 
 class PrayerTimesWidgetProvider : HomeWidgetProvider() {
@@ -41,30 +42,83 @@ class PrayerTimesWidgetProvider : HomeWidgetProvider() {
   ) {
     val snapshot = WidgetData.read(widgetData)
     for (widgetId in appWidgetIds) {
-      val views = RemoteViews(context.packageName, R.layout.widget_prayer_times)
-      views.setOnClickPendingIntent(R.id.times_root, WidgetIntents.open(context))
+      render(context, appWidgetManager, widgetId, snapshot)
+    }
+  }
 
-      val day = snapshot?.takeIf { it.configured }?.todayDay()
-      if (day == null) {
-        views.setTextViewText(R.id.times_hijri, "افتح التطبيق")
-        for (index in nameIds.indices) {
-          views.setTextViewText(nameIds[index], "")
-          views.setTextViewText(timeIds[index], "")
-          views.setTextViewText(checkIds[index], "")
+  override fun onAppWidgetOptionsChanged(
+      context: Context,
+      appWidgetManager: AppWidgetManager,
+      appWidgetId: Int,
+      newOptions: android.os.Bundle,
+  ) {
+    render(
+        context,
+        appWidgetManager,
+        appWidgetId,
+        WidgetData.read(HomeWidgetPlugin.getData(context)),
+    )
+  }
+
+  private fun render(
+      context: Context,
+      appWidgetManager: AppWidgetManager,
+      widgetId: Int,
+      snapshot: WidgetSnapshot?,
+  ) {
+    val size = WidgetSizing.prayerTimes(appWidgetManager, widgetId)
+    val layout =
+        when (size) {
+          WidgetSize.SMALL -> R.layout.widget_prayer_times_small
+          WidgetSize.MEDIUM -> R.layout.widget_prayer_times
+          WidgetSize.LARGE -> R.layout.widget_prayer_times_large
         }
-      } else {
-        views.setTextViewText(R.id.times_hijri, day.hijri)
-        for (index in nameIds.indices) {
-          val prayer = day.prayers.getOrNull(index)
-          views.setTextViewText(nameIds[index], prayer?.name ?: "")
-          views.setTextViewText(timeIds[index], prayer?.time ?: "")
-          views.setTextViewText(
-              checkIds[index],
-              if (prayer?.done == true) "✓" else "",
-          )
-        }
+    val views = RemoteViews(context.packageName, layout)
+    views.setOnClickPendingIntent(R.id.times_root, WidgetIntents.open(context))
+
+    val day = snapshot?.takeIf { it.configured }?.todayDay()
+    if (day == null) {
+      views.setTextViewText(R.id.times_hijri, "افتح التطبيق")
+      for (index in nameIds.indices) {
+        views.setTextViewText(nameIds[index], "")
+        views.setTextViewText(timeIds[index], "")
+        views.setTextViewText(checkIds[index], "")
+      }
+      if (size != WidgetSize.SMALL) {
+        views.setTextViewText(R.id.times_progress, "")
       }
       appWidgetManager.updateAppWidget(widgetId, views)
+      return
     }
+
+    var rows = day.prayers
+    if (size == WidgetSize.SMALL) {
+      val now = System.currentTimeMillis()
+      rows =
+          day.prayers
+              .filter { it.at >= now }
+              .ifEmpty { day.prayers.takeLast(3) }
+              .take(3)
+    }
+
+    views.setTextViewText(R.id.times_hijri, day.hijri)
+    for (index in nameIds.indices) {
+      val prayer = rows.getOrNull(index)
+      if (index >= rows.size && size == WidgetSize.SMALL) break
+      views.setTextViewText(nameIds[index], prayer?.name ?: "")
+      views.setTextViewText(timeIds[index], prayer?.time ?: "")
+      views.setTextViewText(
+          checkIds[index],
+          if (prayer?.done == true) "✓" else "",
+      )
+    }
+    if (size != WidgetSize.SMALL) {
+      views.setTextViewText(
+          R.id.times_progress,
+          "${day.prayers.count { it.done }}/5",
+      )
+    }
+
+    appWidgetManager.updateAppWidget(widgetId, views)
   }
 }

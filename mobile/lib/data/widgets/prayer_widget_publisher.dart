@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart' show ValueNotifier;
 import 'package:timezone/timezone.dart' as tz;
 
 import '../models/local_date.dart';
+import '../repositories/adhkar_practice_repository.dart';
 import '../repositories/prayer_log_repository.dart';
 import '../worship/hijri_date.dart';
 import '../worship/prayer_log.dart';
@@ -23,6 +24,7 @@ class PrayerWidgetPublisher {
     this.clock,
     this.daysAhead = 7,
     this.schedule = const PrayerScheduleService(),
+    this.adhkarPractice,
   });
 
   static const dataKey = 'sakeenah_widget_v1';
@@ -33,6 +35,7 @@ class PrayerWidgetPublisher {
   final DateTime Function()? clock;
   final int daysAhead;
   final PrayerScheduleService schedule;
+  final AdhkarPracticeRepository? adhkarPractice;
 
   Future<void> refresh() async {
     final now = (clock?.call() ?? DateTime.now()).toUtc();
@@ -53,6 +56,7 @@ class PrayerWidgetPublisher {
     final location = locationFor(s.timezone);
     final days = <Map<String, Object?>>[];
     final updateTimes = <DateTime>[];
+    Map<String, Object?>? nextPrayer;
 
     for (var offset = 0; offset < daysAhead; offset++) {
       final date = DateTime(today.year, today.month, today.day + offset);
@@ -70,6 +74,13 @@ class PrayerWidgetPublisher {
           'done': _isDone(day, slot.name),
         });
         updateTimes.add(slot.instant);
+        if (nextPrayer == null && slot.instant.isAfter(now)) {
+          nextPrayer = {
+            'name': slot.name.arabicName,
+            'time': slot.timeLabel,
+            'at': slot.instant.millisecondsSinceEpoch,
+          };
+        }
       }
       days.add({
         'date': key,
@@ -93,12 +104,25 @@ class PrayerWidgetPublisher {
     }
 
     final streak = await log.streak(todayKey);
+    final doneToday = (days.first['prayers']! as List<Map<String, Object?>>)
+        .where((prayer) => prayer['done'] == true)
+        .length;
+    final adhkarStreak = adhkarPractice == null
+        ? null
+        : await adhkarPractice!.streak(todayKey);
     final payload = {
       'version': 1,
       'configured': true,
       'today': todayKey,
       'hijri': days.first['hijri'],
       'days': days,
+      'next': nextPrayer,
+      'progress': {'done': doneToday, 'total': 5},
+      if (adhkarStreak != null)
+        'adhkarStreak': {
+          'current': adhkarStreak.current,
+          'best': adhkarStreak.best,
+        },
       'streak': {
         'current': streak.current,
         'best': streak.best,

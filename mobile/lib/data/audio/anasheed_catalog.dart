@@ -34,8 +34,12 @@ class AnasheedTrack {
   final Duration? duration;
 
   String get licenseLabel {
-    if (license == 'cc0') return 'CC0 1.0';
-    return 'CC ${license.toUpperCase()} $licenseVersion';
+    return switch (license) {
+      'cc0' => 'CC0 1.0',
+      'publicdomain' => 'Public Domain Mark 1.0',
+      'by' || 'by-sa' => 'CC ${license.toUpperCase()} $licenseVersion',
+      _ => 'ترخيص غير محدد',
+    };
   }
 
   AudioTrack toAudioTrack(int index) => AudioTrack(

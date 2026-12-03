@@ -2,4 +2,4 @@
 // Source of truth: pubspec.yaml.
 
 /// The app version shown in settings, e.g. `0.6.2`.
-const appVersion = '0.6.2';
+const appVersion = '0.6.3';

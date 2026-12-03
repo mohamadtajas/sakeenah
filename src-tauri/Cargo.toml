@@ -1,6 +1,6 @@
 [package]
 name = "sakeenah"
-version = "0.6.2"
+version = "0.6.3"
 description = "Sakeenah — Quran, adhkar, prayer times and free audio"
 authors = ["Sakeenah"]
 edition = "2021"
@@ -51,3 +51,4 @@ lto = true
 opt-level = "s"
 panic = "abort"
 strip = true
+

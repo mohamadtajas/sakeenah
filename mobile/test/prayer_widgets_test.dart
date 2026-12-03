@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sakeenah_mobile/data/db/app_database.dart';
+import 'package:sakeenah_mobile/data/repositories/adhkar_practice_repository.dart';
 import 'package:sakeenah_mobile/data/repositories/prayer_log_repository.dart';
 import 'package:sakeenah_mobile/data/widgets/prayer_widget_publisher.dart';
 import 'package:sakeenah_mobile/data/widgets/widget_bridge.dart';
@@ -119,6 +120,44 @@ void main() {
     );
     expect((await log.day('2026-11-26')).statuses, isEmpty);
   });
+
+  test('publishes the next prayer, progress and adhkar streak', () async {
+    final practice = DriftAdhkarPracticeRepository(db);
+    final withPractice = PrayerWidgetPublisher(
+      settings: settings,
+      log: log,
+      bridge: bridge,
+      clock: () => DateTime.utc(2026, 11, 26, 3),
+      adhkarPractice: practice,
+    );
+    await withPractice.refresh();
+
+    final data = jsonDecode(
+      bridge.saved[PrayerWidgetPublisher.dataKey]!,
+    ) as Map<String, dynamic>;
+    final next = data['next'] as Map<String, dynamic>;
+    expect(next['name'], isA<String>());
+    expect(next['at'], isA<int>());
+    expect(
+      next['at'],
+      greaterThan(DateTime.utc(2026, 11, 26, 3).millisecondsSinceEpoch),
+    );
+    expect(data['progress'], {'done': 0, 'total': 5});
+    expect((data['adhkarStreak'] as Map)['current'], 0);
+  });
+
+  test(
+    'omits the adhkar streak when no practice repository is wired',
+    () async {
+      await publisher.refresh();
+
+      final data = jsonDecode(
+        bridge.saved[PrayerWidgetPublisher.dataKey]!,
+      ) as Map<String, dynamic>;
+      expect(data['next'], isNotNull);
+      expect(data.containsKey('adhkarStreak'), isFalse);
+    },
+  );
 
   test('an unconfigured app publishes a placeholder', () async {
     settings.value = PrayerSettings.defaults();

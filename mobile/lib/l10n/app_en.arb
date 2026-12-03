@@ -248,6 +248,18 @@
     }
   },
   "audioChooseReciter": "Choose reciter",
+  "audioReaderSearchHint": "Search by reciter name",
+  "audioReaderMurattal": "Murattal",
+  "audioReaderMujawwad": "Mujawwad",
+  "audioReaderWarsh": "Warsh",
+  "audioReaderCount": "{count} reciters",
+  "@audioReaderCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "audioSearchSurah": "Search surahs",
   "audioPlaySurah": "Play surah",
   "audioNowPlaying": "Now playing",
@@ -362,10 +374,36 @@
   "anasheedEmpty": "No results.",
   "anasheedError": "Could not load anasheed. Check your connection.",
   "anasheedSourceNote": "Results from Openverse under open licences.",
+  "anasheedNewPlaylist": "New playlist",
+  "anasheedPlaylistName": "Playlist name",
+  "anasheedSave": "Save",
+  "anasheedCancel": "Cancel",
+  "anasheedAddToPlaylist": "Add to playlist",
+  "anasheedAdded": "Added to the playlist.",
+  "anasheedPlayAll": "Play all",
+  "anasheedRemove": "Remove",
+  "anasheedRename": "Rename",
+  "anasheedDelete": "Delete playlist",
+  "anasheedDeleteConfirm": "Delete playlist",
+  "anasheedDeleteBody": "The playlist and its tracks will be removed. This cannot be undone.",
+  "anasheedEmptyPlaylist": "No anasheed in this playlist yet.",
+  "anasheedTrackCount": "{count} tracks",
+  "@anasheedTrackCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "anasheedSourceLink": "Track source",
   "creditsOpenverseName": "Openverse",
   "creditsOpenverseWhat": "Openly licensed audio index for anasheed",
   "creditsOpenverseLicense": "CC — per work",
   "creditsOpenverseNotice": "Anasheed results come from Openverse with each work licence and source shown.",
+  "creditsAnasheedName": "Selected anasheed (Internet Archive)",
+  "creditsAnasheedWhat": "The starter playlist bundled with the app",
+  "creditsAnasheedLicense": "Public Domain Mark 1.0",
+  "creditsAnasheedNotice": "Bundled tracks come from public recordings on Internet Archive: Salman Al-Mulla, Muhannad Al-Sultan & Hani Magbil, Mohammed Al-Osidi, BaylisanGroup and the islamic-nasheeds-compendium-part-3 collection. Each track keeps its licence and source link inside the playlist.",
   "adhanHealthTitle": "Notification health",
   "adhanHealthHint": "For on-time adhan, allow notifications and exact alarms, and turn off battery optimisation.",
   "adhanNotificationsOn": "Notifications allowed",

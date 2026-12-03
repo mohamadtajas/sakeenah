@@ -51,6 +51,13 @@ class CreditsPage extends StatelessWidget {
         notice: l10n.creditsOpenverseNotice,
       ),
       _Source(
+        name: l10n.creditsAnasheedName,
+        what: l10n.creditsAnasheedWhat,
+        license: l10n.creditsAnasheedLicense,
+        url: 'https://archive.org',
+        notice: l10n.creditsAnasheedNotice,
+      ),
+      _Source(
         name: l10n.creditsFontsName,
         what: l10n.creditsFontsWhat,
         license: l10n.creditsFontsLicense,
