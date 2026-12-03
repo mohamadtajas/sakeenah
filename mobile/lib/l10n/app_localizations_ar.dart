@@ -750,6 +750,24 @@ class AppLocalizationsAr extends AppLocalizations {
   String get anasheedSourceNote => 'نتائج من Openverse بتراخيص مفتوحة.';
 
   @override
+  String get anasheedNewPlaylist => 'قائمة جديدة';
+
+  @override
+  String get anasheedPlaylistName => 'اسم القائمة';
+
+  @override
+  String get anasheedSave => 'حفظ';
+
+  @override
+  String get anasheedCancel => 'إلغاء';
+
+  @override
+  String get anasheedAddToPlaylist => 'أضف إلى قائمة';
+
+  @override
+  String get anasheedAdded => 'أُضيفت إلى القائمة.';
+
+  @override
   String get creditsOpenverseName => 'Openverse';
 
   @override

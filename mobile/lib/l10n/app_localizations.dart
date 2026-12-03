@@ -1454,6 +1454,42 @@ abstract class AppLocalizations {
   /// **'نتائج من Openverse بتراخيص مفتوحة.'**
   String get anasheedSourceNote;
 
+  /// No description provided for @anasheedNewPlaylist.
+  ///
+  /// In ar, this message translates to:
+  /// **'قائمة جديدة'**
+  String get anasheedNewPlaylist;
+
+  /// No description provided for @anasheedPlaylistName.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم القائمة'**
+  String get anasheedPlaylistName;
+
+  /// No description provided for @anasheedSave.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ'**
+  String get anasheedSave;
+
+  /// No description provided for @anasheedCancel.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء'**
+  String get anasheedCancel;
+
+  /// No description provided for @anasheedAddToPlaylist.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف إلى قائمة'**
+  String get anasheedAddToPlaylist;
+
+  /// No description provided for @anasheedAdded.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُضيفت إلى القائمة.'**
+  String get anasheedAdded;
+
   /// No description provided for @creditsOpenverseName.
   ///
   /// In ar, this message translates to:

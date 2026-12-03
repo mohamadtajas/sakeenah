@@ -753,6 +753,24 @@ class AppLocalizationsEn extends AppLocalizations {
       'Results from Openverse under open licences.';
 
   @override
+  String get anasheedNewPlaylist => 'New playlist';
+
+  @override
+  String get anasheedPlaylistName => 'Playlist name';
+
+  @override
+  String get anasheedSave => 'Save';
+
+  @override
+  String get anasheedCancel => 'Cancel';
+
+  @override
+  String get anasheedAddToPlaylist => 'Add to playlist';
+
+  @override
+  String get anasheedAdded => 'Added to the playlist.';
+
+  @override
   String get creditsOpenverseName => 'Openverse';
 
   @override

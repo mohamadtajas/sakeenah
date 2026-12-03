@@ -292,6 +292,28 @@ void main() {
     expect(playback.queue, hasLength(7));
   });
 
+  testWidgets('a search result can be saved to a new playlist', (tester) async {
+    await pump(
+      tester,
+      AudioPage(playback: playback, anasheed: _FakeAnasheed()),
+    );
+    await tester.tap(find.text('الأناشيد'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const ValueKey('anasheed-add-to-playlist-1')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('playlist-create')));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const ValueKey('playlist-name')), 'المفضلة');
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('playlist-save')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('المفضلة'), findsOneWidget);
+    final rows = await AppServices.current.anasheedPlaylists.playlists();
+    expect(rows.map((row) => row.name), contains('المفضلة'));
+  });
+
   testWidgets('anasheed tab lists and plays a licensed result', (tester) async {
     await pump(
       tester,

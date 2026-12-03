@@ -8,11 +8,14 @@ import '../../data/audio/audio_downloads.dart';
 import '../../data/audio/islamic_radios.dart';
 import '../../data/audio/playback_controller.dart';
 import '../../data/audio/quran_audio_catalog.dart';
+import '../../data/db/app_database.dart' show AnasheedPlaylist;
 import '../../data/models/audio.dart';
 import '../../data/models/quran.dart';
+import '../../data/repositories/anasheed_playlist_repository.dart';
 import '../../data/text.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/sakeenah_theme.dart';
+import 'anasheed_playlist_sheet.dart';
 import 'reciter_picker.dart';
 
 enum _AudioMode { quran, anasheed, radio }
@@ -34,12 +37,15 @@ class _AudioPageState extends State<AudioPage> {
   late final AudioDownloadManager _downloads = _services.downloads;
   late final AnasheedSource _anasheed =
       widget.anasheed ?? const OpenverseAnasheedSource();
+  late final AnasheedPlaylistRepository _playlists =
+      _services.anasheedPlaylists;
   final TextEditingController _search = TextEditingController();
   final TextEditingController _anasheedSearch = TextEditingController();
   List<Surah> _surahs = const [];
   late AudioReciter _reciter;
   _AudioMode _mode = _AudioMode.quran;
   List<AnasheedTrack> _anasheedResults = const [];
+  List<AnasheedPlaylist> _playlistRows = const [];
   bool _anasheedLoading = false;
   bool _anasheedFailed = false;
   int _anasheedToken = 0;
@@ -55,6 +61,7 @@ class _AudioPageState extends State<AudioPage> {
         QuranAudioCatalog.reciter(_services.defaultReciterId ?? '') ??
         QuranAudioCatalog.reciters.first;
     _downloads.addListener(_onDownloads);
+    _loadPlaylistRows();
     _load();
   }
 
@@ -143,6 +150,10 @@ class _AudioPageState extends State<AudioPage> {
         !_anasheedLoading) {
       _searchAnasheed(_anasheedSearch.text);
     }
+  }
+
+  void _openPlaylist(AnasheedPlaylist playlist) {
+    // Wired to the playlist page in the next task.
   }
 
   void _onAnasheedQueryChanged(String value) {
@@ -540,10 +551,69 @@ class _AudioPageState extends State<AudioPage> {
     );
   }
 
+  Future<void> _loadPlaylistRows() async {
+    final rows = await _playlists.playlists();
+    if (!mounted) return;
+    setState(() => _playlistRows = rows);
+  }
+
+  Future<void> _createPlaylist() async {
+    final l10n = AppLocalizations.of(context)!;
+    final controller = TextEditingController();
+    final name = await showDialog<String>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.anasheedNewPlaylist),
+        content: TextField(
+          key: const ValueKey('new-playlist-name'),
+          controller: controller,
+          autofocus: true,
+          decoration: InputDecoration(hintText: l10n.anasheedPlaylistName),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: Text(l10n.anasheedCancel),
+          ),
+          FilledButton(
+            key: const ValueKey('new-playlist-save'),
+            onPressed: () => Navigator.of(context).pop(controller.text.trim()),
+            child: Text(l10n.anasheedSave),
+          ),
+        ],
+      ),
+    );
+    controller.dispose();
+    if (name == null || name.isEmpty || !mounted) return;
+    await _playlists.create(name);
+    await _loadPlaylistRows();
+  }
+
+  Future<void> _addToPlaylist(AnasheedTrack track) async {    final l10n = AppLocalizations.of(context)!;
+    final added = await showAddToPlaylistSheet(
+      context,
+      track: track,
+      repository: _playlists,
+      l10n: l10n,
+    );
+    if (!added || !mounted) return;
+    await _loadPlaylistRows();
+    if (!mounted) return;
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(l10n.anasheedAdded)));
+  }
+
   Widget _buildAnasheed(AppLocalizations l10n) {
     final scheme = Theme.of(context).colorScheme;
     return Column(
       children: [
+        AnasheedPlaylistsSection(
+          playlists: _playlistRows,
+          l10n: l10n,
+          onOpen: _openPlaylist,
+          onCreate: _createPlaylist,
+        ),
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
           child: TextField(
@@ -709,11 +779,22 @@ class _AudioPageState extends State<AudioPage> {
               overflow: TextOverflow.ellipsis,
               style: TextStyle(fontSize: 9, color: scheme.onSurfaceVariant),
             ),
-            trailing: IconButton(
-              key: ValueKey('anasheed-play-${track.id}'),
-              tooltip: l10n.audioPlaySurah,
-              onPressed: () => _playAnasheed(index),
-              icon: const Icon(Icons.play_circle_outline_rounded),
+            trailing: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                IconButton(
+                  key: ValueKey('anasheed-add-to-playlist-${track.id}'),
+                  tooltip: l10n.anasheedAddToPlaylist,
+                  onPressed: () => _addToPlaylist(track),
+                  icon: const Icon(Icons.playlist_add_rounded),
+                ),
+                IconButton(
+                  key: ValueKey('anasheed-play-${track.id}'),
+                  tooltip: l10n.audioPlaySurah,
+                  onPressed: () => _playAnasheed(index),
+                  icon: const Icon(Icons.play_circle_outline_rounded),
+                ),
+              ],
             ),
           ),
         );
