@@ -32,6 +32,8 @@ internal data class WidgetSnapshot(
     val best: Int,
     val todayCount: Int,
     val goal: Int,
+    val adhkarCurrent: Int = 0,
+    val adhkarBest: Int = 0,
 ) {
   fun next(now: Long = System.currentTimeMillis()): Pair<WidgetDay, WidgetPrayer>? {
     var best: Pair<WidgetDay, WidgetPrayer>? = null
@@ -99,6 +101,7 @@ internal object WidgetData {
         }
       }
       val streak = json.optJSONObject("streak")
+      val adhkar = json.optJSONObject("adhkarStreak")
       WidgetSnapshot(
           configured = configured,
           today = json.optString("today"),
@@ -108,6 +111,8 @@ internal object WidgetData {
           best = streak?.optInt("best") ?: 0,
           todayCount = streak?.optInt("today") ?: 0,
           goal = streak?.optInt("goal") ?: 5,
+          adhkarCurrent = adhkar?.optInt("current") ?: 0,
+          adhkarBest = adhkar?.optInt("best") ?: 0,
       )
     } catch (_: Exception) {
       null
