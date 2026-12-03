@@ -194,6 +194,7 @@ class AppServices {
           settings: prayerSettings,
           log: prayerLog,
           bridge: widgetBridge ?? const HomeWidgetBridge(),
+          adhkarPractice: DriftAdhkarPracticeRepository(db),
         ),
         downloads ?? await _defaultDownloads(),
         await SettingsStore.read(db, defaultReciterKey),
