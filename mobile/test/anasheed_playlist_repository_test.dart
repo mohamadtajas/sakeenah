@@ -92,9 +92,9 @@ void main() {
     await repo.create('الأولى');
     await repo.create('الثانية');
 
-    expect(
-      (await repo.playlists()).map((playlist) => playlist.name),
-      ['الأولى', 'الثانية'],
-    );
+    expect((await repo.playlists()).map((playlist) => playlist.name), [
+      'الأولى',
+      'الثانية',
+    ]);
   });
 }

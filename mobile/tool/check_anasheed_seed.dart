@@ -13,8 +13,7 @@ Future<void> main() async {
   }
   final decoded = jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
   final tracks = (decoded['tracks'] as List).cast<Map<String, dynamic>>();
-  final client = HttpClient()
-    ..connectionTimeout = const Duration(seconds: 20);
+  final client = HttpClient()..connectionTimeout = const Duration(seconds: 20);
 
   var failures = 0;
   try {

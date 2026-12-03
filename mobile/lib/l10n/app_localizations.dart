@@ -1538,6 +1538,12 @@ abstract class AppLocalizations {
   /// **'{count} نشيد'**
   String anasheedTrackCount(int count);
 
+  /// No description provided for @anasheedSourceLink.
+  ///
+  /// In ar, this message translates to:
+  /// **'مصدر النشيد'**
+  String get anasheedSourceLink;
+
   /// No description provided for @creditsOpenverseName.
   ///
   /// In ar, this message translates to:

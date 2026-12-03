@@ -104,10 +104,9 @@ class PrayerWidgetPublisher {
     }
 
     final streak = await log.streak(todayKey);
-    final doneToday =
-        (days.first['prayers']! as List<Map<String, Object?>>)
-            .where((prayer) => prayer['done'] == true)
-            .length;
+    final doneToday = (days.first['prayers']! as List<Map<String, Object?>>)
+        .where((prayer) => prayer['done'] == true)
+        .length;
     final adhkarStreak = adhkarPractice == null
         ? null
         : await adhkarPractice!.streak(todayKey);

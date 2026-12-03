@@ -798,6 +798,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get anasheedSourceLink => 'Track source';
+
+  @override
   String get creditsOpenverseName => 'Openverse';
 
   @override

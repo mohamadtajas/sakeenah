@@ -154,18 +154,20 @@ class _AudioPageState extends State<AudioPage> {
   }
 
   void _openPlaylist(AnasheedPlaylist playlist) {
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => AnasheedPlaylistPage(
-          playlistId: playlist.id,
-          title: playlist.name,
-          repository: _playlists,
-          playback: _playback,
-        ),
-      ),
-    ).then((_) {
-      if (mounted) _loadPlaylistRows();
-    });
+    Navigator.of(context)
+        .push(
+          MaterialPageRoute<void>(
+            builder: (_) => AnasheedPlaylistPage(
+              playlistId: playlist.id,
+              title: playlist.name,
+              repository: _playlists,
+              playback: _playback,
+            ),
+          ),
+        )
+        .then((_) {
+          if (mounted) _loadPlaylistRows();
+        });
   }
 
   void _onAnasheedQueryChanged(String value) {
@@ -601,7 +603,8 @@ class _AudioPageState extends State<AudioPage> {
     await _loadPlaylistRows();
   }
 
-  Future<void> _addToPlaylist(AnasheedTrack track) async {    final l10n = AppLocalizations.of(context)!;
+  Future<void> _addToPlaylist(AnasheedTrack track) async {
+    final l10n = AppLocalizations.of(context)!;
     final added = await showAddToPlaylistSheet(
       context,
       track: track,
@@ -611,9 +614,8 @@ class _AudioPageState extends State<AudioPage> {
     if (!added || !mounted) return;
     await _loadPlaylistRows();
     if (!mounted) return;
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(l10n.anasheedAdded)));
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(l10n.anasheedAdded)));
   }
 
   Widget _buildAnasheed(AppLocalizations l10n) {

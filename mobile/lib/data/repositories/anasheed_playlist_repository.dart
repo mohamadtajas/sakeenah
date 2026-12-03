@@ -65,11 +65,9 @@ class AnasheedPlaylistRepository {
   }
 
   Future<void> rename(int id, String name) {
-    return (_db.update(
-      _db.anasheedPlaylists,
-    )..where((table) => table.id.equals(id))).write(
-      AnasheedPlaylistsCompanion(name: Value(name)),
-    );
+    return (_db.update(_db.anasheedPlaylists)
+          ..where((table) => table.id.equals(id)))
+        .write(AnasheedPlaylistsCompanion(name: Value(name)));
   }
 
   Future<void> delete(int id) {
@@ -79,9 +77,9 @@ class AnasheedPlaylistRepository {
   }
 
   Future<List<AnasheedPlaylistTrack>> tracks(int playlistId) {
-    return (_db.select(_db.anasheedPlaylistTracks)..where(
-          (table) => table.playlistId.equals(playlistId),
-        )..orderBy([(table) => OrderingTerm(expression: table.position)]))
+    return (_db.select(_db.anasheedPlaylistTracks)
+          ..where((table) => table.playlistId.equals(playlistId))
+          ..orderBy([(table) => OrderingTerm(expression: table.position)]))
         .get();
   }
 
@@ -137,9 +135,8 @@ class AnasheedPlaylistRepository {
       final ordered = rows.where((item) => item.id != id).toList()
         ..insert(target, row);
       for (var index = 0; index < ordered.length; index++) {
-        await (_db.update(_db.anasheedPlaylistTracks)..where(
-              (table) => table.id.equals(ordered[index].id),
-            ))
+        await (_db.update(_db.anasheedPlaylistTracks)
+              ..where((table) => table.id.equals(ordered[index].id)))
             .write(AnasheedPlaylistTracksCompanion(position: Value(index)));
       }
     });

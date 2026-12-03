@@ -30,9 +30,8 @@ void main() {
   });
 
   test('streak widget ships small and large layouts', () {
-    final info = File(
-      'android/app/src/main/res/xml/widget_streak_info.xml',
-    ).readAsStringSync();
+    final info = File('android/app/src/main/res/xml/widget_streak_info.xml')
+        .readAsStringSync();
     expect(info, contains('widget_streak_small'));
     expect(info, contains('android:minWidth="110dp"'));
   });

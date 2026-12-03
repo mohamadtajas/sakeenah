@@ -11,7 +11,7 @@ internal object WidgetSizing {
     val width = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 0)
     val height = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 0)
     return when {
-      height >= 100 && width >= 200 -> WidgetSize.LARGE
+      height >= 160 && width >= 200 -> WidgetSize.LARGE
       width >= 200 -> WidgetSize.MEDIUM
       else -> WidgetSize.SMALL
     }
@@ -19,9 +19,10 @@ internal object WidgetSizing {
 
   fun prayerTimes(manager: AppWidgetManager, id: Int): WidgetSize {
     val options = manager.getAppWidgetOptions(id)
+    val width = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 0)
     val height = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 0)
     return when {
-      height >= 220 -> WidgetSize.LARGE
+      height >= 220 && width >= 200 -> WidgetSize.LARGE
       height >= 120 -> WidgetSize.MEDIUM
       else -> WidgetSize.SMALL
     }
@@ -32,8 +33,8 @@ internal object WidgetSizing {
     val width = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 0)
     val height = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 0)
     return when {
-      width < 140 -> WidgetSize.SMALL
-      width >= 220 && height >= 200 -> WidgetSize.LARGE
+      width < 140 || height < 150 -> WidgetSize.SMALL
+      width >= 220 && height >= 220 -> WidgetSize.LARGE
       else -> WidgetSize.MEDIUM
     }
   }

@@ -28,10 +28,19 @@ void main() {
     expect(QuranAudioCatalog.reciter('missing'), isNull);
   });
 
-  test('catalogue pins 47 entries with unique ids and valid URLs', () {
+  test('catalogue pins only reciters whose folder can play', () {
     final reciters = QuranAudioCatalog.reciters;
-    expect(reciters, hasLength(47));
-    expect(reciters.map((reciter) => reciter.id).toSet(), hasLength(47));
+    expect(reciters, hasLength(45));
+    expect(reciters.map((reciter) => reciter.id).toSet(), hasLength(45));
+    // Empty and partial EveryAyah folders were removed after review.
+    expect(QuranAudioCatalog.reciter('Ibrahim_Akhdar_64kbps'), isNull);
+    expect(QuranAudioCatalog.reciter('Mustafa_Ismail_48kbps'), isNull);
+    // Abdul Basit's Warsh folder is Warsh-numbered, so a Hafs ayah queue 404s.
+    expect(
+      QuranAudioCatalog.reciter('warsh/warsh_Abdul_Basit_128kbps'),
+      isNull,
+    );
+    expect(QuranAudioCatalog.reciter('Ibrahim_Akhdar_32kbps'), isNotNull);
     for (final reciter in reciters) {
       expect(
         QuranAudioCatalog.ayahUrl(reciter.id, 1, 1),

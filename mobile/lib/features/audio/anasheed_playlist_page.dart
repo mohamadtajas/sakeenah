@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../data/audio/playback_controller.dart';
 import '../../data/db/app_database.dart' show AnasheedPlaylistTrack;
@@ -161,14 +162,8 @@ class _AnasheedPlaylistPageState extends State<AnasheedPlaylistPage> {
               if (value == 'delete') _delete();
             },
             itemBuilder: (_) => [
-              PopupMenuItem(
-                value: 'rename',
-                child: Text(l10n.anasheedRename),
-              ),
-              PopupMenuItem(
-                value: 'delete',
-                child: Text(l10n.anasheedDelete),
-              ),
+              PopupMenuItem(value: 'rename', child: Text(l10n.anasheedRename)),
+              PopupMenuItem(value: 'delete', child: Text(l10n.anasheedDelete)),
             ],
           ),
         ],
@@ -254,6 +249,19 @@ class _AnasheedPlaylistPageState extends State<AnasheedPlaylistPage> {
                                 trailing: Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
+                                    if (row.landingUrl.isNotEmpty)
+                                      IconButton(
+                                        key: ValueKey('playlist-source-$index'),
+                                        tooltip: l10n.anasheedSourceLink,
+                                        onPressed: () => launchUrl(
+                                          Uri.parse(row.landingUrl),
+                                          mode: LaunchMode.externalApplication,
+                                        ),
+                                        icon: const Icon(
+                                          Icons.open_in_new_rounded,
+                                          size: 18,
+                                        ),
+                                      ),
                                     IconButton(
                                       key: ValueKey('playlist-remove-$index'),
                                       tooltip: l10n.anasheedRemove,

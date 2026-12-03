@@ -84,10 +84,7 @@ void main() {
   testWidgets('audio page lists reciters and plays a surah', (tester) async {
     await pump(tester, AudioPage(playback: playback));
 
-    expect(
-      find.byKey(const ValueKey('audio-reciter-button')),
-      findsOneWidget,
-    );
+    expect(find.byKey(const ValueKey('audio-reciter-button')), findsOneWidget);
     expect(find.textContaining('مشاري العفاسي'), findsOneWidget);
     expect(find.byKey(const ValueKey('audio-play-1')), findsOneWidget);
 
@@ -304,7 +301,10 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('playlist-create')));
     await tester.pumpAndSettle();
-    await tester.enterText(find.byKey(const ValueKey('playlist-name')), 'المفضلة');
+    await tester.enterText(
+      find.byKey(const ValueKey('playlist-name')),
+      'المفضلة',
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('playlist-save')));
     await tester.pumpAndSettle();
@@ -362,7 +362,10 @@ void main() {
 
     await tester.tap(find.byKey(const ValueKey('audio-reciter-button')));
     await tester.pumpAndSettle();
-    await tester.enterText(find.byKey(const ValueKey('reciter-search')), 'warsh');
+    await tester.enterText(
+      find.byKey(const ValueKey('reciter-search')),
+      'warsh',
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.text('إبراهيم الدوسري (ورش)'));
     await tester.pumpAndSettle();

@@ -1,6 +1,7 @@
 import 'package:cupertino_ui/cupertino_ui.dart'
     show GlobalCupertinoLocalizations;
-import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
+import 'package:flutter_localizations/flutter_localizations.dart'
+    show GlobalWidgetsLocalizations;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sakeenah_mobile/data/app_services.dart';
@@ -37,10 +38,7 @@ void main() {
 
   Future<int> seedPlaylist(String name) async {
     final id = await repository.create(name);
-    for (final entry in const [
-      ('a', 'طلع البدر'),
-      ('b', 'يا راحلين'),
-    ]) {
+    for (final entry in const [('a', 'طلع البدر'), ('b', 'يا راحلين')]) {
       await repository.addTrack(
         id,
         AnasheedTrack(
@@ -59,7 +57,11 @@ void main() {
     return id;
   }
 
-  Future<void> pumpPage(WidgetTester tester, int id, {String title = 'قائمة'}) async {
+  Future<void> pumpPage(
+    WidgetTester tester,
+    int id, {
+    String title = 'قائمة',
+  }) async {
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
@@ -129,6 +131,13 @@ void main() {
     expect(find.byType(AnasheedPlaylistPage), findsNothing);
   });
 
+  testWidgets('a track row exposes its source', (tester) async {
+    final id = await seedPlaylist('قائمة');
+    await pumpPage(tester, id);
+
+    expect(find.byKey(const ValueKey('playlist-source-0')), findsOneWidget);
+  });
+
   testWidgets('renaming shows the new title', (tester) async {
     final id = await seedPlaylist('قائمة');
     await pumpPage(tester, id);
@@ -137,7 +146,10 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('إعادة تسمية'));
     await tester.pumpAndSettle();
-    await tester.enterText(find.byKey(const ValueKey('rename-field')), 'المفضلة');
+    await tester.enterText(
+      find.byKey(const ValueKey('rename-field')),
+      'المفضلة',
+    );
     await tester.tap(find.byKey(const ValueKey('rename-save')));
     await tester.pumpAndSettle();
 

@@ -72,11 +72,8 @@ Future<bool> showAddToPlaylistSheet(
     context: context,
     isScrollControlled: true,
     showDragHandle: true,
-    builder: (_) => _AddToPlaylistSheet(
-      track: track,
-      repository: repository,
-      l10n: l10n,
-    ),
+    builder: (_) =>
+        _AddToPlaylistSheet(track: track, repository: repository, l10n: l10n),
   );
   return added ?? false;
 }

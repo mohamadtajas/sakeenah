@@ -201,4 +201,3 @@ Future<Map<String, String>> _columns(GeneratedDatabase db, String table) async {
     for (final row in rows) row.read<String>('name'): row.read<String>('type'),
   };
 }
-

@@ -138,20 +138,26 @@ void main() {
     final next = data['next'] as Map<String, dynamic>;
     expect(next['name'], isA<String>());
     expect(next['at'], isA<int>());
-    expect(next['at'], greaterThan(DateTime.utc(2026, 11, 26, 3).millisecondsSinceEpoch));
+    expect(
+      next['at'],
+      greaterThan(DateTime.utc(2026, 11, 26, 3).millisecondsSinceEpoch),
+    );
     expect(data['progress'], {'done': 0, 'total': 5});
     expect((data['adhkarStreak'] as Map)['current'], 0);
   });
 
-  test('omits the adhkar streak when no practice repository is wired', () async {
-    await publisher.refresh();
+  test(
+    'omits the adhkar streak when no practice repository is wired',
+    () async {
+      await publisher.refresh();
 
-    final data = jsonDecode(
-      bridge.saved[PrayerWidgetPublisher.dataKey]!,
-    ) as Map<String, dynamic>;
-    expect(data['next'], isNotNull);
-    expect(data.containsKey('adhkarStreak'), isFalse);
-  });
+      final data = jsonDecode(
+        bridge.saved[PrayerWidgetPublisher.dataKey]!,
+      ) as Map<String, dynamic>;
+      expect(data['next'], isNotNull);
+      expect(data.containsKey('adhkarStreak'), isFalse);
+    },
+  );
 
   test('an unconfigured app publishes a placeholder', () async {
     settings.value = PrayerSettings.defaults();

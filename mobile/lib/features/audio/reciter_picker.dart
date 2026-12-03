@@ -46,7 +46,9 @@ class _ReciterPickerSheetState extends State<_ReciterPickerSheet> {
     final filtered = query.isEmpty
         ? QuranAudioCatalog.reciters
         : QuranAudioCatalog.reciters
-              .where((reciter) => normalizeArabic(reciter.matchText).contains(query))
+              .where(
+                (reciter) => normalizeArabic(reciter.matchText).contains(query),
+              )
               .toList(growable: false);
 
     final groups = <String, List<AudioReciter>>{

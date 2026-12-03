@@ -170,11 +170,11 @@ abstract final class QuranAudioCatalog {
       bitrate: 128,
     ),
     AudioReciter(
-      id: 'Ibrahim_Akhdar_64kbps',
+      id: 'Ibrahim_Akhdar_32kbps',
       name: 'إبراهيم الأخضر',
       englishName: 'Ibrahim Al-Akhdar',
       style: 'مرتل',
-      bitrate: 64,
+      bitrate: 32,
     ),
     AudioReciter(
       id: 'Karim_Mansoori_40kbps',
@@ -238,13 +238,6 @@ abstract final class QuranAudioCatalog {
       englishName: 'Muhsin Al-Qasim',
       style: 'مرتل',
       bitrate: 192,
-    ),
-    AudioReciter(
-      id: 'Mustafa_Ismail_48kbps',
-      name: 'مصطفى إسماعيل',
-      englishName: 'Mustafa Ismail',
-      style: 'مرتل',
-      bitrate: 48,
     ),
     AudioReciter(
       id: 'Nasser_Alqatami_128kbps',
@@ -315,13 +308,6 @@ abstract final class QuranAudioCatalog {
       englishName: 'Al-Minshawi (Mujawwad)',
       style: 'مجوّد',
       bitrate: 192,
-    ),
-    AudioReciter(
-      id: 'warsh/warsh_Abdul_Basit_128kbps',
-      name: 'عبد الباسط عبد الصمد (ورش)',
-      englishName: 'Abdul Basit (Warsh)',
-      style: 'رواية ورش',
-      bitrate: 128,
     ),
     AudioReciter(
       id: 'warsh/warsh_ibrahim_aldosary_128kbps',
