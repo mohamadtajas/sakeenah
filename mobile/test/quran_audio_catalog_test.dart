@@ -27,4 +27,56 @@ void main() {
   test('unknown reciters are rejected', () {
     expect(QuranAudioCatalog.reciter('missing'), isNull);
   });
+
+  test('catalogue pins 47 entries with unique ids and valid URLs', () {
+    final reciters = QuranAudioCatalog.reciters;
+    expect(reciters, hasLength(47));
+    expect(reciters.map((reciter) => reciter.id).toSet(), hasLength(47));
+    for (final reciter in reciters) {
+      expect(
+        QuranAudioCatalog.ayahUrl(reciter.id, 1, 1),
+        'https://everyayah.com/data/${reciter.id}/001001.mp3',
+      );
+    }
+  });
+
+  test('legacy reciter ids keep their folders', () {
+    for (final id in const [
+      'Alafasy_128kbps',
+      'Husary_128kbps',
+      'Minshawy_Murattal_128kbps',
+      'Abdul_Basit_Murattal_192kbps',
+      'Abdurrahmaan_As-Sudais_192kbps',
+      'Saood_ash-Shuraym_128kbps',
+      'MaherAlMuaiqly128kbps',
+      'Ghamadi_40kbps',
+    ]) {
+      expect(QuranAudioCatalog.reciter(id), isNotNull, reason: id);
+    }
+  });
+
+  test('one reciter is not listed twice', () {
+    final counts = <String, int>{};
+    for (final reciter in QuranAudioCatalog.reciters) {
+      counts.update(
+        '${reciter.name}|${reciter.style}',
+        (value) => value + 1,
+        ifAbsent: () => 1,
+      );
+    }
+    expect(counts.values.where((value) => value > 1), isEmpty);
+  });
+
+  test('every entry carries Arabic and English names and a style', () {
+    for (final reciter in QuranAudioCatalog.reciters) {
+      expect(
+        RegExp(r'[\u0600-\u06FF]').hasMatch(reciter.name),
+        isTrue,
+        reason: reciter.id,
+      );
+      expect(reciter.englishName, isNotEmpty, reason: reciter.id);
+      expect(['مرتل', 'مجوّد', 'رواية ورش'], contains(reciter.style));
+      expect(reciter.matchText, contains(reciter.englishName.toLowerCase()));
+    }
+  });
 }
