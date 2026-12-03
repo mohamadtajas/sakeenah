@@ -811,6 +811,19 @@ class AppLocalizationsEn extends AppLocalizations {
       'Anasheed results come from Openverse with each work licence and source shown.';
 
   @override
+  String get creditsAnasheedName => 'Selected anasheed (Internet Archive)';
+
+  @override
+  String get creditsAnasheedWhat => 'The starter playlist bundled with the app';
+
+  @override
+  String get creditsAnasheedLicense => 'Public Domain Mark 1.0';
+
+  @override
+  String get creditsAnasheedNotice =>
+      'Bundled tracks come from public recordings on Internet Archive: Salman Al-Mulla, Muhannad Al-Sultan & Hani Magbil, Mohammed Al-Osidi, BaylisanGroup and the islamic-nasheeds-compendium-part-3 collection. Each track keeps its licence and source link inside the playlist.';
+
+  @override
   String get adhanHealthTitle => 'Notification health';
 
   @override

@@ -808,6 +808,20 @@ class AppLocalizationsAr extends AppLocalizations {
       'تأتي نتائج الأناشيد من Openverse وتُعرض مع ترخيص كل عمل ومصدره.';
 
   @override
+  String get creditsAnasheedName => 'الأناشيد المختارة (Internet Archive)';
+
+  @override
+  String get creditsAnasheedWhat =>
+      'قائمة الأناشيد المبدئية المرفقة مع التطبيق';
+
+  @override
+  String get creditsAnasheedLicense => 'Public Domain Mark 1.0';
+
+  @override
+  String get creditsAnasheedNotice =>
+      'الأناشيد المرفقة مأخوذة من تسجيلات عامة على Internet Archive: سلمان الملا، ومهند السلطان وهاني مقبل، ومحمد الوسيدي، وBaylisanGroup، ومجموعة islamic-nasheeds-compendium-part-3. يُعرض ترخيص كل نشيد ومصدره داخل القائمة.';
+
+  @override
   String get adhanHealthTitle => 'حالة التنبيهات';
 
   @override

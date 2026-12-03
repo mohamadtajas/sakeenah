@@ -1562,6 +1562,30 @@ abstract class AppLocalizations {
   /// **'تأتي نتائج الأناشيد من Openverse وتُعرض مع ترخيص كل عمل ومصدره.'**
   String get creditsOpenverseNotice;
 
+  /// No description provided for @creditsAnasheedName.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأناشيد المختارة (Internet Archive)'**
+  String get creditsAnasheedName;
+
+  /// No description provided for @creditsAnasheedWhat.
+  ///
+  /// In ar, this message translates to:
+  /// **'قائمة الأناشيد المبدئية المرفقة مع التطبيق'**
+  String get creditsAnasheedWhat;
+
+  /// No description provided for @creditsAnasheedLicense.
+  ///
+  /// In ar, this message translates to:
+  /// **'Public Domain Mark 1.0'**
+  String get creditsAnasheedLicense;
+
+  /// No description provided for @creditsAnasheedNotice.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأناشيد المرفقة مأخوذة من تسجيلات عامة على Internet Archive: سلمان الملا، ومهند السلطان وهاني مقبل، ومحمد الوسيدي، وBaylisanGroup، ومجموعة islamic-nasheeds-compendium-part-3. يُعرض ترخيص كل نشيد ومصدره داخل القائمة.'**
+  String get creditsAnasheedNotice;
+
   /// No description provided for @adhanHealthTitle.
   ///
   /// In ar, this message translates to:
