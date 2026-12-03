@@ -464,6 +464,23 @@ class AppLocalizationsAr extends AppLocalizations {
   String get audioChooseReciter => 'اختر القارئ';
 
   @override
+  String get audioReaderSearchHint => 'ابحث باسم القارئ';
+
+  @override
+  String get audioReaderMurattal => 'مرتل';
+
+  @override
+  String get audioReaderMujawwad => 'مجوّد';
+
+  @override
+  String get audioReaderWarsh => 'رواية ورش';
+
+  @override
+  String audioReaderCount(int count) {
+    return '$count قارئ';
+  }
+
+  @override
   String get audioSearchSurah => 'ابحث عن سورة';
 
   @override

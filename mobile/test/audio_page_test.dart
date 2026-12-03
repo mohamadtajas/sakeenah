@@ -84,8 +84,11 @@ void main() {
   testWidgets('audio page lists reciters and plays a surah', (tester) async {
     await pump(tester, AudioPage(playback: playback));
 
-    expect(find.text('اختر القارئ'), findsOneWidget);
-    expect(find.textContaining('مشاري العفاسي'), findsWidgets);
+    expect(
+      find.byKey(const ValueKey('audio-reciter-button')),
+      findsOneWidget,
+    );
+    expect(find.textContaining('مشاري العفاسي'), findsOneWidget);
     expect(find.byKey(const ValueKey('audio-play-1')), findsOneWidget);
 
     await tester.tap(find.byKey(const ValueKey('audio-play-1')));
@@ -307,6 +310,48 @@ void main() {
 
     expect(playback.current?.surahName, 'نشيد تجريبي');
     expect(playback.current?.url, 'https://example.test/nasheed.mp3');
+  });
+  testWidgets('reciter picker filters and persists the choice', (tester) async {
+    await pump(tester, AudioPage(playback: playback));
+
+    await tester.tap(find.byKey(const ValueKey('audio-reciter-button')));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.byKey(const ValueKey('reciter-search')),
+      'sudais',
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('عبد الرحمن السديس'), findsOneWidget);
+    expect(find.text('مشاري العفاسي'), findsNothing);
+
+    await tester.tap(find.text('عبد الرحمن السديس'));
+    await tester.pumpAndSettle();
+
+    expect(
+      AppServices.current.defaultReciterId,
+      'Abdurrahmaan_As-Sudais_192kbps',
+    );
+    expect(find.textContaining('عبد الرحمن السديس'), findsOneWidget);
+  });
+
+  testWidgets('a picked new reciter plays from its own folder', (tester) async {
+    await pump(tester, AudioPage(playback: playback));
+
+    await tester.tap(find.byKey(const ValueKey('audio-reciter-button')));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const ValueKey('reciter-search')), 'warsh');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('إبراهيم الدوسري (ورش)'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const ValueKey('audio-play-1')));
+    await tester.pumpAndSettle();
+
+    expect(
+      playback.queue.first.url,
+      'https://everyayah.com/data/warsh/warsh_ibrahim_aldosary_128kbps/001001.mp3',
+    );
   });
 }
 

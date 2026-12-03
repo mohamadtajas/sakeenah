@@ -13,6 +13,7 @@ import '../../data/models/quran.dart';
 import '../../data/text.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/sakeenah_theme.dart';
+import 'reciter_picker.dart';
 
 enum _AudioMode { quran, anasheed, radio }
 
@@ -369,26 +370,38 @@ class _AudioPageState extends State<AudioPage> {
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
-          child: DropdownButtonFormField<AudioReciter>(
-            initialValue: _reciter,
-            isExpanded: true,
-            decoration: InputDecoration(labelText: l10n.audioChooseReciter),
-            items: [
-              for (final reciter in QuranAudioCatalog.reciters)
-                DropdownMenuItem(
-                  value: reciter,
+          child: OutlinedButton(
+            key: const ValueKey('audio-reciter-button'),
+            onPressed: () async {
+              final picked = await showReciterPicker(
+                context,
+                selected: _reciter,
+                l10n: l10n,
+              );
+              if (picked == null || !mounted) return;
+              setState(() => _reciter = picked);
+              await _services.setDefaultReciter(picked.id);
+              await _downloads.refresh(picked, _surahs, replace: true);
+            },
+            style: OutlinedButton.styleFrom(
+              minimumSize: const Size.fromHeight(50),
+              alignment: AlignmentDirectional.centerStart,
+              padding: const EdgeInsets.symmetric(horizontal: 14),
+            ),
+            child: Row(
+              children: [
+                const Icon(Icons.record_voice_over_outlined, size: 18),
+                const SizedBox(width: 10),
+                Expanded(
                   child: Text(
-                    '${reciter.name} · ${reciter.style}',
+                    '${_reciter.name} · ${_reciter.style}',
+                    maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
-            ],
-            onChanged: (value) {
-              if (value == null) return;
-              setState(() => _reciter = value);
-              _services.setDefaultReciter(value.id);
-              _downloads.refresh(value, _surahs, replace: true);
-            },
+                const Icon(Icons.expand_more_rounded, size: 20),
+              ],
+            ),
           ),
         ),
         Padding(

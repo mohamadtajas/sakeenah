@@ -248,6 +248,18 @@
     }
   },
   "audioChooseReciter": "اختر القارئ",
+  "audioReaderSearchHint": "ابحث باسم القارئ",
+  "audioReaderMurattal": "مرتل",
+  "audioReaderMujawwad": "مجوّد",
+  "audioReaderWarsh": "رواية ورش",
+  "audioReaderCount": "{count} قارئ",
+  "@audioReaderCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "audioSearchSurah": "ابحث عن سورة",
   "audioPlaySurah": "تشغيل السورة",
   "audioNowPlaying": "قيد التشغيل",

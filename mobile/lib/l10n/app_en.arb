@@ -248,6 +248,18 @@
     }
   },
   "audioChooseReciter": "Choose reciter",
+  "audioReaderSearchHint": "Search by reciter name",
+  "audioReaderMurattal": "Murattal",
+  "audioReaderMujawwad": "Mujawwad",
+  "audioReaderWarsh": "Warsh",
+  "audioReaderCount": "{count} reciters",
+  "@audioReaderCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "audioSearchSurah": "Search surahs",
   "audioPlaySurah": "Play surah",
   "audioNowPlaying": "Now playing",

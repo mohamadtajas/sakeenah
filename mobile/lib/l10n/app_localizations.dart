@@ -926,6 +926,36 @@ abstract class AppLocalizations {
   /// **'اختر القارئ'**
   String get audioChooseReciter;
 
+  /// No description provided for @audioReaderSearchHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث باسم القارئ'**
+  String get audioReaderSearchHint;
+
+  /// No description provided for @audioReaderMurattal.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرتل'**
+  String get audioReaderMurattal;
+
+  /// No description provided for @audioReaderMujawwad.
+  ///
+  /// In ar, this message translates to:
+  /// **'مجوّد'**
+  String get audioReaderMujawwad;
+
+  /// No description provided for @audioReaderWarsh.
+  ///
+  /// In ar, this message translates to:
+  /// **'رواية ورش'**
+  String get audioReaderWarsh;
+
+  /// No description provided for @audioReaderCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} قارئ'**
+  String audioReaderCount(int count);
+
   /// No description provided for @audioSearchSurah.
   ///
   /// In ar, this message translates to:
