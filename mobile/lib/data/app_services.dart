@@ -201,6 +201,7 @@ class AppServices {
       );
       _current = services;
       services._playback = playback;
+      await services.anasheedPlaylists.ensureSeed();
       return services;
     } catch (_) {
       await db.close();

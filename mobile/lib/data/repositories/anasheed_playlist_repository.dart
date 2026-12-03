@@ -1,7 +1,10 @@
 import 'package:drift/drift.dart';
+import 'package:flutter/services.dart';
 
 import '../audio/anasheed_catalog.dart';
+import '../audio/anasheed_seed.dart';
 import '../db/app_database.dart';
+import '../settings_store.dart';
 
 /// Saved anasheed playlists. Tracks keep their licence and landing URL so CC
 /// BY attribution survives even when the row itself stays terse.
@@ -9,6 +12,26 @@ class AnasheedPlaylistRepository {
   AnasheedPlaylistRepository(this._db);
 
   final AppDatabase _db;
+
+  static const seededKey = 'audio.anasheed.seeded';
+
+  /// Seeds the bundled CC playlist once. Returns whether it inserted.
+  Future<bool> ensureSeed({AssetBundle? bundle}) async {
+    if (await SettingsStore.read(_db, seededKey) != null) return false;
+    final seed = await AnasheedSeed.load(bundle: bundle);
+    if (seed == null) return false;
+
+    var inserted = false;
+    if ((await playlists()).isEmpty) {
+      final id = await create(seed.name);
+      for (final track in seed.tracks) {
+        await addTrack(id, track);
+      }
+      inserted = true;
+    }
+    await SettingsStore.write(_db, seededKey, '1');
+    return inserted;
+  }
 
   Future<List<AnasheedPlaylist>> playlists() {
     return (_db.select(_db.anasheedPlaylists)..orderBy([

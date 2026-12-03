@@ -1,0 +1,93 @@
+{
+  "name": "أناشيد مختارة",
+  "tracks": [
+    {
+      "id": "siri-wa-siri:sere-wsere",
+      "title": "سيري وسيري",
+      "creator": "سلمان الملا",
+      "license": "publicdomain",
+      "license_version": "1.0",
+      "url": "https://archive.org/download/siri-wa-siri/Sere%20W%27Sere.mp3",
+      "foreign_landing_url": "https://archive.org/details/siri-wa-siri",
+      "source": "archive_org",
+      "duration": 379300
+    },
+    {
+      "id": "shela-rakeb:rakeb-al-ghayem",
+      "title": "ركب الغيم",
+      "creator": "مهند السلطان وهاني مقبل",
+      "license": "publicdomain",
+      "license_version": "1.0",
+      "url": "https://archive.org/download/shela-rakeb/rakeb%20al-ghayem.mp3",
+      "foreign_landing_url": "https://archive.org/details/shela-rakeb",
+      "source": "archive_org",
+      "duration": 219450
+    },
+    {
+      "id": "Alosidi_nasheeds0949:yamahla-dallat-ommi",
+      "title": "يامحلى دلة أمي",
+      "creator": "محمد الوسيدي",
+      "license": "publicdomain",
+      "license_version": "1.0",
+      "url": "https://archive.org/download/Alosidi_nasheeds0949/soundcloudaud.com_%D9%8A%D8%A7%D9%85%D8%AD%D9%84%D9%89%20%D8%AF%D9%84%D8%A9%20%D8%A3%D9%85%D9%8A%20%D8%AA%D8%B3%D9%88%D9%8A%D9%87%D8%A7%20-%20%D8%A7%D9%84%D9%85%D9%86%D8%B4%D8%AF%20_%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%A7%D9%84%D9%88%D8%B3%D9%8A%D8%AF%D9%8A.mp3",
+      "foreign_landing_url": "https://archive.org/details/Alosidi_nasheeds0949",
+      "source": "archive_org",
+      "duration": 231970
+    },
+    {
+      "id": "Alosidi_nasheeds0949:zamanak-bustan",
+      "title": "زمانك بستان",
+      "creator": "محمد الوسيدي",
+      "license": "publicdomain",
+      "license_version": "1.0",
+      "url": "https://archive.org/download/Alosidi_nasheeds0949/%D8%B2%D9%85%D8%A7%D9%86%D9%83%20%D8%A8%D8%B3%D8%AA%D8%A7%D9%86%D9%8C%20%28%D8%B5%D9%84%D8%A7%D8%AD%20%D8%A7%D9%84%D8%AF%D9%8A%D9%86%20%D8%A7%D9%84%D8%A3%D9%8A%D9%88%D8%A8%D9%8A%29%20-%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%A7%D9%84%D9%88%D8%B3%D9%8A%D8%AF%D9%8A%28MP3_160K%29.mp3",
+      "foreign_landing_url": "https://archive.org/details/Alosidi_nasheeds0949",
+      "source": "archive_org",
+      "duration": 110040
+    },
+    {
+      "id": "Alosidi_nasheeds0949:sittun-yawman",
+      "title": "ستون يوماً",
+      "creator": "محمد الوسيدي",
+      "license": "publicdomain",
+      "license_version": "1.0",
+      "url": "https://archive.org/download/Alosidi_nasheeds0949/%E2%80%AB%D8%B3%D9%90%D8%AA%D9%80%D9%91%D9%88%D9%86%20%D9%8A%D9%88%D9%85%D8%A7%D9%8B%20%20-%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%A7%D9%84%D9%88%D8%B3%D9%8A%D8%AF%D9%8A%28MP3_160K%29.mp3",
+      "foreign_landing_url": "https://archive.org/details/Alosidi_nasheeds0949",
+      "source": "archive_org",
+      "duration": 199030
+    },
+    {
+      "id": "baylisangroup-nasheed-collection-34:barikulah-la-khatem",
+      "title": "باركوا له ختم",
+      "creator": "BaylisanGroup",
+      "license": "publicdomain",
+      "license_version": "1.0",
+      "url": "https://archive.org/download/baylisangroup-nasheed-collection-34/Barikulah%20La%20Khatem.mp3",
+      "foreign_landing_url": "https://archive.org/details/baylisangroup-nasheed-collection-34",
+      "source": "archive_org",
+      "duration": 251040
+    },
+    {
+      "id": "best-islamic-nasheeds-compendium-part-3:in-the-world-arabic",
+      "title": "في الدنيا",
+      "creator": "www.alqurantranslation.com",
+      "license": "publicdomain",
+      "license_version": "1.0",
+      "url": "https://archive.org/download/best-islamic-nasheeds-compendium-part-3/4.%20In%20the%20World%20%28Arabisch%29.mp3",
+      "foreign_landing_url": "https://archive.org/details/best-islamic-nasheeds-compendium-part-3",
+      "source": "archive_org",
+      "duration": 182000
+    },
+    {
+      "id": "best-islamic-nasheeds-compendium-part-3:allahu-akbar-shaane-muhammed",
+      "title": "الله أكبر شأن محمد",
+      "creator": "www.alqurantranslation.com",
+      "license": "publicdomain",
+      "license_version": "1.0",
+      "url": "https://archive.org/download/best-islamic-nasheeds-compendium-part-3/8.%20Allahu%20Akbar%20Shaane%20Muhammed.mp3",
+      "foreign_landing_url": "https://archive.org/details/best-islamic-nasheeds-compendium-part-3",
+      "source": "archive_org",
+      "duration": 308000
+    }
+  ]
+}
