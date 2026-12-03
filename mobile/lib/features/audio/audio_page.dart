@@ -15,6 +15,7 @@ import '../../data/repositories/anasheed_playlist_repository.dart';
 import '../../data/text.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/sakeenah_theme.dart';
+import 'anasheed_playlist_page.dart';
 import 'anasheed_playlist_sheet.dart';
 import 'reciter_picker.dart';
 
@@ -153,7 +154,18 @@ class _AudioPageState extends State<AudioPage> {
   }
 
   void _openPlaylist(AnasheedPlaylist playlist) {
-    // Wired to the playlist page in the next task.
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => AnasheedPlaylistPage(
+          playlistId: playlist.id,
+          title: playlist.name,
+          repository: _playlists,
+          playback: _playback,
+        ),
+      ),
+    ).then((_) {
+      if (mounted) _loadPlaylistRows();
+    });
   }
 
   void _onAnasheedQueryChanged(String value) {
@@ -583,7 +595,7 @@ class _AudioPageState extends State<AudioPage> {
         ],
       ),
     );
-    controller.dispose();
+    WidgetsBinding.instance.addPostFrameCallback((_) => controller.dispose());
     if (name == null || name.isEmpty || !mounted) return;
     await _playlists.create(name);
     await _loadPlaylistRows();

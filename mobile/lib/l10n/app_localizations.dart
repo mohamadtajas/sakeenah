@@ -1490,6 +1490,54 @@ abstract class AppLocalizations {
   /// **'أُضيفت إلى القائمة.'**
   String get anasheedAdded;
 
+  /// No description provided for @anasheedPlayAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'تشغيل الكل'**
+  String get anasheedPlayAll;
+
+  /// No description provided for @anasheedRemove.
+  ///
+  /// In ar, this message translates to:
+  /// **'إزالة'**
+  String get anasheedRemove;
+
+  /// No description provided for @anasheedRename.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة تسمية'**
+  String get anasheedRename;
+
+  /// No description provided for @anasheedDelete.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف القائمة'**
+  String get anasheedDelete;
+
+  /// No description provided for @anasheedDeleteConfirm.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف القائمة'**
+  String get anasheedDeleteConfirm;
+
+  /// No description provided for @anasheedDeleteBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'ستُحذف القائمة وكل ما فيها. لا يمكن التراجع.'**
+  String get anasheedDeleteBody;
+
+  /// No description provided for @anasheedEmptyPlaylist.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد أناشيد في هذه القائمة بعد.'**
+  String get anasheedEmptyPlaylist;
+
+  /// No description provided for @anasheedTrackCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} نشيد'**
+  String anasheedTrackCount(int count);
+
   /// No description provided for @creditsOpenverseName.
   ///
   /// In ar, this message translates to:

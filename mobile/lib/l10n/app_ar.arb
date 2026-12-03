@@ -380,6 +380,21 @@
   "anasheedCancel": "إلغاء",
   "anasheedAddToPlaylist": "أضف إلى قائمة",
   "anasheedAdded": "أُضيفت إلى القائمة.",
+  "anasheedPlayAll": "تشغيل الكل",
+  "anasheedRemove": "إزالة",
+  "anasheedRename": "إعادة تسمية",
+  "anasheedDelete": "حذف القائمة",
+  "anasheedDeleteConfirm": "حذف القائمة",
+  "anasheedDeleteBody": "ستُحذف القائمة وكل ما فيها. لا يمكن التراجع.",
+  "anasheedEmptyPlaylist": "لا توجد أناشيد في هذه القائمة بعد.",
+  "anasheedTrackCount": "{count} نشيد",
+  "@anasheedTrackCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "creditsOpenverseName": "Openverse",
   "creditsOpenverseWhat": "فهرس صوتي مفتوح الترخيص للأناشيد",
   "creditsOpenverseLicense": "CC — حسب كل عمل",

@@ -768,6 +768,33 @@ class AppLocalizationsAr extends AppLocalizations {
   String get anasheedAdded => 'أُضيفت إلى القائمة.';
 
   @override
+  String get anasheedPlayAll => 'تشغيل الكل';
+
+  @override
+  String get anasheedRemove => 'إزالة';
+
+  @override
+  String get anasheedRename => 'إعادة تسمية';
+
+  @override
+  String get anasheedDelete => 'حذف القائمة';
+
+  @override
+  String get anasheedDeleteConfirm => 'حذف القائمة';
+
+  @override
+  String get anasheedDeleteBody =>
+      'ستُحذف القائمة وكل ما فيها. لا يمكن التراجع.';
+
+  @override
+  String get anasheedEmptyPlaylist => 'لا توجد أناشيد في هذه القائمة بعد.';
+
+  @override
+  String anasheedTrackCount(int count) {
+    return '$count نشيد';
+  }
+
+  @override
   String get creditsOpenverseName => 'Openverse';
 
   @override

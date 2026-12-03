@@ -380,6 +380,21 @@
   "anasheedCancel": "Cancel",
   "anasheedAddToPlaylist": "Add to playlist",
   "anasheedAdded": "Added to the playlist.",
+  "anasheedPlayAll": "Play all",
+  "anasheedRemove": "Remove",
+  "anasheedRename": "Rename",
+  "anasheedDelete": "Delete playlist",
+  "anasheedDeleteConfirm": "Delete playlist",
+  "anasheedDeleteBody": "The playlist and its tracks will be removed. This cannot be undone.",
+  "anasheedEmptyPlaylist": "No anasheed in this playlist yet.",
+  "anasheedTrackCount": "{count} tracks",
+  "@anasheedTrackCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "creditsOpenverseName": "Openverse",
   "creditsOpenverseWhat": "Openly licensed audio index for anasheed",
   "creditsOpenverseLicense": "CC — per work",

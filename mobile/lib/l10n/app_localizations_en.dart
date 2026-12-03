@@ -771,6 +771,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String get anasheedAdded => 'Added to the playlist.';
 
   @override
+  String get anasheedPlayAll => 'Play all';
+
+  @override
+  String get anasheedRemove => 'Remove';
+
+  @override
+  String get anasheedRename => 'Rename';
+
+  @override
+  String get anasheedDelete => 'Delete playlist';
+
+  @override
+  String get anasheedDeleteConfirm => 'Delete playlist';
+
+  @override
+  String get anasheedDeleteBody =>
+      'The playlist and its tracks will be removed. This cannot be undone.';
+
+  @override
+  String get anasheedEmptyPlaylist => 'No anasheed in this playlist yet.';
+
+  @override
+  String anasheedTrackCount(int count) {
+    return '$count tracks';
+  }
+
+  @override
   String get creditsOpenverseName => 'Openverse';
 
   @override
