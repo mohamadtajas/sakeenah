@@ -1134,6 +1134,7 @@ pub async fn import_folder(
     }
     let db = state.db.clone();
     let paths = paths.clone();
+    let app_handle = app.clone();
     let artwork_dir = app
         .path()
         .app_data_dir()
@@ -1148,6 +1149,12 @@ pub async fn import_folder(
             if !root.is_dir() {
                 continue;
             }
+            // The asset-protocol scope defaults to app data; allow the folder
+            // the user just picked so imported files can be played and their
+            // artwork displayed.
+            let _ = app_handle
+                .asset_protocol_scope()
+                .allow_directory(&root, true);
             let outcome = library::scan_folder(&root, 5000, artwork_dir.as_deref());
             truncated |= outcome.truncated;
             for track in &outcome.tracks {

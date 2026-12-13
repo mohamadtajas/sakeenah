@@ -1,0 +1,13 @@
+# Copy this file to key.properties and fill in the values.
+# key.properties is git-ignored; never commit the keystore or its passwords.
+#
+# Generate a keystore once with:
+#   keytool -genkeypair -v -keystore sakeenah-release.jks -alias sakeenah \
+#     -keyalg RSA -keysize 2048 -validity 10000
+#
+# storeFile is resolved relative to the mobile/android/ directory (absolute
+# paths also work).
+storePassword=CHANGE_ME
+keyPassword=CHANGE_ME
+keyAlias=sakeenah
+storeFile=sakeenah-release.jks

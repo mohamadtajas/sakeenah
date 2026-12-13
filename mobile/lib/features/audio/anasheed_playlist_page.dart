@@ -253,10 +253,20 @@ class _AnasheedPlaylistPageState extends State<AnasheedPlaylistPage> {
                                       IconButton(
                                         key: ValueKey('playlist-source-$index'),
                                         tooltip: l10n.anasheedSourceLink,
-                                        onPressed: () => launchUrl(
-                                          Uri.parse(row.landingUrl),
-                                          mode: LaunchMode.externalApplication,
-                                        ),
+                                        onPressed: () {
+                                          final uri = Uri.tryParse(
+                                            row.landingUrl,
+                                          );
+                                          if (uri == null ||
+                                              uri.scheme != 'https' ||
+                                              uri.host.isEmpty) {
+                                            return;
+                                          }
+                                          launchUrl(
+                                            uri,
+                                            mode: LaunchMode.externalApplication,
+                                          );
+                                        },
                                         icon: const Icon(
                                           Icons.open_in_new_rounded,
                                           size: 18,

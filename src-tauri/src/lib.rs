@@ -27,7 +27,6 @@ pub fn run() {
             }
             media::show_main(app);
         }))
-        .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_process::init())
         .plugin(tauri_plugin_updater::Builder::new().build())
@@ -105,6 +104,26 @@ pub fn run() {
                 queue: Arc::new(downloads::DownloadQueue::new()),
             });
             app.manage(adhan::TrayHandles::default());
+
+            // Imported local files can live outside the app data directory, so
+            // allow only the folders that actually hold library tracks. The
+            // download and artwork folders are covered by the `$APPDATA/**`
+            // asset-protocol scope in tauri.conf.json.
+            {
+                let db = app.state::<AppState>().db.clone();
+                let scope = app.asset_protocol_scope();
+                if let Ok(tracks) = db.local_tracks() {
+                    for track in &tracks {
+                        if let Some(parent) = track
+                            .local_path
+                            .as_deref()
+                            .and_then(|path| std::path::Path::new(path).parent())
+                        {
+                            let _ = scope.allow_directory(parent, true);
+                        }
+                    }
+                }
+            }
 
             if !media::init(app.handle()) {
                 eprintln!("SMTC unavailable; hardware media keys will not control the app");

@@ -113,16 +113,29 @@ class AudioDownloadStore {
     if (dir.existsSync()) dir.deleteSync(recursive: true);
   }
 
+  /// Ayah clips are a few MB at most; reject unbounded or hostile bodies.
+  static const int _maxBytes = 32 * 1024 * 1024;
+  static const Duration _timeout = Duration(seconds: 30);
+
   static Future<List<int>> _httpFetch(Uri uri) async {
-    final client = HttpClient();
+    if (uri.scheme != 'https') {
+      throw HttpException('Refusing non-HTTPS download', uri: uri);
+    }
+    final client = HttpClient()..connectionTimeout = _timeout;
     try {
       final request = await client.getUrl(uri);
-      final response = await request.close();
+      final response = await request.close().timeout(_timeout);
       if (response.statusCode != HttpStatus.ok) {
         throw HttpException('HTTP ${response.statusCode}', uri: uri);
       }
+      if (response.contentLength > _maxBytes) {
+        throw HttpException('Response too large', uri: uri);
+      }
       final bytes = <int>[];
-      await for (final chunk in response) {
+      await for (final chunk in response.timeout(_timeout)) {
+        if (bytes.length + chunk.length > _maxBytes) {
+          throw HttpException('Response too large', uri: uri);
+        }
         bytes.addAll(chunk);
       }
       return bytes;

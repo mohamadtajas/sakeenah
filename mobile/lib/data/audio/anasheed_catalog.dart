@@ -54,7 +54,10 @@ class AnasheedTrack {
   );
 
   factory AnasheedTrack.fromJson(Map<String, dynamic> json) {
-    final audioUrl = (json['url'] as String?)?.trim() ?? '';
+    // Remote metadata is untrusted: only accept well-formed HTTPS audio and
+    // landing URLs so a hostile response cannot stream cleartext audio or
+    // launch an arbitrary scheme later.
+    final audioUrl = _httpsOrEmpty(json['url']);
     final id = (json['id'] as String?)?.trim() ?? audioUrl;
     final durationMs = (json['duration'] as num?)?.toInt() ?? 0;
     return AnasheedTrack(
@@ -66,11 +69,19 @@ class AnasheedTrack {
       license: (json['license'] as String?)?.trim() ?? 'unknown',
       licenseVersion: (json['license_version'] as String?)?.trim() ?? '',
       audioUrl: audioUrl,
-      landingUrl: (json['foreign_landing_url'] as String?)?.trim() ?? '',
+      landingUrl: _httpsOrEmpty(json['foreign_landing_url']),
       source: (json['source'] as String?)?.trim() ?? '',
       duration: durationMs > 0 ? Duration(milliseconds: durationMs) : null,
     );
   }
+}
+
+/// Returns [value] only when it is a well-formed `https` URL, otherwise `''`.
+String _httpsOrEmpty(Object? value) {
+  final raw = (value as String?)?.trim() ?? '';
+  final uri = Uri.tryParse(raw);
+  if (uri == null || uri.scheme != 'https' || uri.host.isEmpty) return '';
+  return raw;
 }
 
 abstract interface class AnasheedSource {
